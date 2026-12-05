@@ -9,7 +9,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -197,6 +197,26 @@ dialog::backdrop{background:rgba(10,22,38,.6)}
   .stat strong{font-size:28px}.kv{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ============ THEME v2 — navy, landscape, dashboard ============ */
+:root{--navy:#0B2A5B;--navy-2:#143A7A;--blue:#1A47A8;--soft:#EAF0FA;--off:#F3F6FB;--line:#E3EAF5;
+  --radius:10px;--radius-lg:14px;--shadow:0 4px 18px rgba(11,42,91,.07);--side:260px;
+  --serif:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+.logo{border-radius:50%}
+.side-brand b{font:800 15px var(--serif)}
+.nav-btn[aria-current="page"]{background:#fff;color:var(--navy);font-weight:600}
+.topbar{height:68px;padding:0 36px}
+.topbar h1{font-size:22px}
+.content{max-width:none;width:100%;padding:32px 36px 48px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.slot-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{box-shadow:var(--shadow);border-radius:var(--radius-lg)}
+.btn{border-radius:999px}
+@media(min-width:1500px){.content{padding:36px 56px 56px}}
+@media(max-width:860px){.content{padding:20px 16px 40px}.topbar{padding:0 16px}}
 </style>
 </head>
 
@@ -320,6 +340,9 @@ dialog::backdrop{background:rgba(10,22,38,.6)}
               <div class="field full"><label for="introText">Pengantar platform</label><textarea id="introText" maxlength="700"></textarea></div>
               <div class="field full"><label for="aboutText">Tentang organisasi</label><textarea id="aboutText" maxlength="700"></textarea></div>
               <div class="field full"><label for="footerText">Teks footer</label><input type="text" id="footerText" maxlength="180"></div>
+              <div class="field"><label for="instagramUrl">Tautan Instagram</label><input type="url" id="instagramUrl" maxlength="300" placeholder="https://instagram.com/himasaki"></div>
+              <div class="field"><label for="youtubeUrl">Tautan YouTube</label><input type="url" id="youtubeUrl" maxlength="300" placeholder="https://youtube.com/@himasaki"></div>
+              <div class="field full"><label for="contactEmail">Email kontak</label><input type="email" id="contactEmail" maxlength="120" placeholder="himasaki@kampus.ac.id"></div>
             </div>
             <div class="btn-row"><button class="btn" id="saveHome" type="button">Simpan perubahan</button></div>
           </div>
@@ -933,7 +956,7 @@ function renderSettings(){
   if(!tabs.some(t=>t[0]===S.setTab)) S.setTab=tabs[0]?.[0]||"identitas";
   $("setTabs").innerHTML=tabs.map(([id,l])=>`<button class="tab" role="tab" type="button" data-tab="${id}" aria-selected="${id===S.setTab}">${l}</button>`).join("");
   document.querySelectorAll(".set-pane").forEach(p=>p.hidden=p.id!=="set-"+S.setTab);
-  ["orgName","logoText","heroTitle","heroText","introText","aboutText","footerText"].forEach(k=>{ if($(k)) $(k).value=s[k]||""; });
+  ["orgName","logoText","heroTitle","heroText","introText","aboutText","footerText","instagramUrl","youtubeUrl","contactEmail"].forEach(k=>{ if($(k)) $(k).value=s[k]||""; });
   ["aspiration","announcement","gallery"].forEach(t=>{ $("cat-"+t).innerHTML=cats(t).map(catRow).join(""); });
   ["founder","developer"].forEach(k=>{
     $(k+"Name").value=s[k+"Name"]||""; $(k+"Description").value=s[k+"Description"]||""; $(k+"PhotoFile").value="";
@@ -947,7 +970,7 @@ const catRow = n => `<div class="cat-row"><input type="text" class="cat-name" ma
   <button class="btn secondary sm" type="button" data-act="cat-up" aria-label="Naikkan">↑</button><button class="btn secondary sm" type="button" data-act="cat-down" aria-label="Turunkan">↓</button>
   <button class="btn danger sm" type="button" data-act="cat-del" aria-label="Hapus">✕</button></div>`;
 $("saveHome").onclick=()=>busy($("saveHome"),"Menyimpan…",async()=>{
-  const settings={}; ["orgName","logoText","heroTitle","heroText","introText","aboutText","footerText"].forEach(k=>settings[k]=$(k).value.trim());
+  const settings={}; ["orgName","logoText","heroTitle","heroText","introText","aboutText","footerText","instagramUrl","youtubeUrl","contactEmail"].forEach(k=>settings[k]=$(k).value.trim());
   const r=await api("saveSettings",{settings}); toast(r.message); await refresh();
 });
 function addManager(m={}){
