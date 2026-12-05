@@ -156,6 +156,31 @@ dialog::backdrop{background:rgba(10,22,38,.6)}
 .alert{display:none;margin-top:14px;padding:11px 14px;border-radius:var(--radius);font-size:14px}
 .alert.show{display:block;background:var(--err-bg);color:var(--err)}
 .scrim{display:none}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:8px}
+.slot{padding:14px;display:flex;flex-direction:column;gap:10px}
+.slot .pic{aspect-ratio:16/9;border-radius:var(--radius);background:var(--soft);overflow:hidden;display:grid;place-items:center;color:#8CA0B3;font-size:12px;text-align:center}
+.slot .pic img{width:100%;height:100%;object-fit:cover}
+.slot b{color:var(--navy);font-size:14px}
+.slot .foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prev-box{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--off);display:grid;place-items:center;min-height:160px}
+.prev-box .bg-layer,.prev-box .bg-ov{position:absolute;inset:0;z-index:-1}
+.prev-box .bg-layer{background-repeat:no-repeat}
+.prev-box img{max-width:100%;max-height:260px}
+.prev-sample{padding:26px;text-align:center;font:600 18px var(--serif);color:var(--navy)}
+.prev-sample.dark{color:#fff}
+.ctrl{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;margin-bottom:10px;font-size:13.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--navy);padding:0}
+.ctrl output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.disp{padding:18px 20px}.disp+.disp{margin-top:12px}
+.disp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.disp-head b{color:var(--navy);font-size:15px}
+.disp-tools{display:flex;gap:6px;align-items:center}
+.disp.off{opacity:.65}
+.pv{padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:13.5px;display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.pv.fixed{background:var(--soft);color:var(--navy)}.pv.hid{opacity:.5;text-decoration:line-through}
+.color-row{display:flex;gap:8px;align-items:center}.color-row input[type=color]{width:46px;height:38px;padding:2px}
+@media (max-width:1020px){.slot-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.slot-grid{grid-template-columns:1fr}.ctrl{grid-template-columns:1fr 44px}.ctrl label{grid-column:1/-1}}
 
 @media (max-width:1020px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media (max-width:860px){
@@ -299,12 +324,8 @@ dialog::backdrop{background:rgba(10,22,38,.6)}
             <div class="btn-row"><button class="btn" id="saveHome" type="button">Simpan perubahan</button></div>
           </div>
           <div class="card card-pad">
-            <h2>Logo</h2><p class="desc">JPG, PNG, atau WEBP, maksimal 5 MB. Logo persegi paling baik.</p>
-            <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-              <div class="logo" id="logoPrev" style="width:72px;height:72px">HK</div>
-              <div style="flex:1;min-width:220px"><input type="file" id="logoFile" accept="image/jpeg,image/png,image/webp"></div>
-            </div>
-            <div class="btn-row"><button class="btn" id="saveLogo" type="button">Unggah logo</button><button class="btn danger" id="delLogo" type="button">Hapus logo</button></div>
+            <h2>Logo dan gambar website</h2><p class="desc">Logo, background, dan semua gambar section kini dikelola di menu Manajemen Gambar.</p>
+            <button class="btn secondary" data-page-link="gambar" type="button">Buka Manajemen Gambar</button>
           </div>
         </div>
 
@@ -340,6 +361,29 @@ dialog::backdrop{background:rgba(10,22,38,.6)}
             <div class="btn-row"><button class="btn" id="saveProfil" type="button">Simpan semua profil</button></div>
           </div>
         </div>
+      </section>
+
+      <!-- Pengaturan tampilan -->
+      <section class="page" id="pg-tampilan">
+        <div class="page-head"><div><h2 style="font-size:24px">Pengaturan tampilan</h2><p>Atur urutan, visibilitas, teks, dan warna section beranda. Perubahan baru berlaku di website setelah disimpan.</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge warn" id="dispDirty" hidden>Belum disimpan</span>
+            <button class="btn secondary" id="dispCancel" type="button">Batalkan perubahan</button><button class="btn danger" id="dispReset" type="button">Reset ke bawaan</button><button class="btn" id="dispSave" type="button">Simpan dan terapkan</button></div></div>
+        <div class="two">
+          <div>
+            <div id="dispList"></div>
+            <div class="card card-pad" style="margin-top:12px"><h2>Warna dasar halaman</h2><p class="desc">Dipakai bila tidak ada background halaman.</p>
+              <div class="color-row"><input type="color" id="dispPageColor" value="#ffffff" aria-label="Warna dasar halaman"><button class="btn secondary sm" id="dispPageClear" type="button">Pakai bawaan</button><span class="muted small" id="dispPageLabel"></span></div></div>
+          </div>
+          <div class="card card-pad" style="position:sticky;top:84px"><h2>Pratinjau susunan</h2><p class="desc">Urutan section di website setelah disimpan.</p>
+            <div id="dispPreview"></div><p class="small muted" style="margin-top:10px">Formulir Kirim Aspirasi selalu tampil dan tidak dapat disembunyikan.</p></div>
+        </div>
+      </section>
+
+      <!-- Manajemen gambar -->
+      <section class="page" id="pg-gambar">
+        <div class="page-head"><div><h2 style="font-size:24px">Manajemen gambar</h2><p>Kelola logo, background, dan gambar section. Menghapus gambar hanya mengembalikan desain bawaan; file asli tetap aman di Google Drive.</p></div></div>
+        <div id="imgGroups"></div>
+        <div class="card card-pad" style="margin-top:24px"><h2>Gambar yang dikelola di menu lain</h2><p class="desc">Foto berikut diunggah pada halaman masing-masing.</p><div id="imgOthers"></div></div>
       </section>
 
       <!-- Kode akses -->
@@ -396,7 +440,7 @@ dialog::backdrop{background:rgba(10,22,38,.6)}
    SUARA HIMASAKI — Panel Pengelolaan
    Gunakan URL deployment Apps Script yang SAMA dengan index.html.
    ===================================================== */
-const API = "https://script.google.com/macros/s/AKfycbwPgRnKqwBmIrOMDjfi29fepIEJamprEX_Vv890ZbjV0Ksa-ItONrS4wCow_Y5MBU7hsQ/exec";
+const API = "https://script.google.com/macros/s/AKfycbxazAo9ag76bXOslOki8xoFcWOtoCBeIR9yN1FZiBZ1Rm9skTqbuTM8TXnAzEE4nJ_8WQ/exec";
 const CLIENT = "80195249647-cb5al4kc1785kke4hh2okhuqsa7bten5.apps.googleusercontent.com";
 const ADMIN_EMAIL = "adegameonly@gmail.com";
 const DIVISIONS = ["Pengurus Inti","PPD","PAO","Keagamaan","Keamanan","Lainnya"];
@@ -429,6 +473,7 @@ const ICONS = {
  key:'<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
  db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+ layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>',
  menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'
 };
 const ic = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -443,7 +488,9 @@ const PAGES = [
   {id:"galeri",label:"Galeri",icon:"image",ok:()=>has("gallery")},
   {id:"pengurus",label:"Pengurus",icon:"users",ok:()=>has("periods")},
   {id:"periode",label:"Periode",icon:"cal",ok:()=>has("periods")},
-  {id:"pengaturan",label:"Pengaturan",icon:"sliders",ok:()=>has("home")||has("people")},
+  {id:"pengaturan",label:"Pengaturan Website",icon:"sliders",ok:()=>has("home")||has("people")},
+  {id:"tampilan",label:"Pengaturan Tampilan",icon:"layout",ok:()=>has("home")},
+  {id:"gambar",label:"Manajemen Gambar",icon:"image",ok:()=>has("home")},
   {id:"kode",label:"Kode Akses",icon:"key",ok:()=>S.main},
   {id:"backup",label:"Backup",icon:"db",ok:()=>has("backup")}
 ];
@@ -583,11 +630,11 @@ function renderAll(){
   const d=S.data; const s=d.settings||{};
   setLogos(s);
   renderDashboard(); renderAspFilters(); renderAspirations(); renderAnswers();
-  renderContent(); renderPeriods(); renderOfficers(); renderSettings(); renderCodes(); renderPermGrid();
+  renderContent(); renderPeriods(); renderOfficers(); renderSettings(); renderCodes(); renderPermGrid(); renderDisplay(); renderImages();
 }
 function setLogos(s){
   const url=safeUrl(s.logoUrl);
-  ["sideLogo","loginLogo","logoPrev"].forEach(id=>{
+  ["sideLogo","loginLogo"].forEach(id=>{
     const el=$(id); if(!el) return;
     el.innerHTML = url ? `<img src="${esc(url)}" alt="Logo">` : esc(s.logoText||"HK");
   });
@@ -763,7 +810,6 @@ document.addEventListener("change",e=>{
     p.hidden=false; p.innerHTML = tp==="video" ? `<video src="${u}" controls></video>` : `<img src="${u}" alt="Pratinjau">`;
   }
   if(/^(founder|developer)PhotoFile$/.test(e.target.id)) previewFile(e.target, $(e.target.id.replace("PhotoFile","Prev")));
-  if(e.target.id==="logoFile") previewFile(e.target,null,$("logoPrev"));
   if(e.target.id==="oPhoto") previewFile(e.target,$("oPrev"));
   if(e.target.classList.contains("m-file")) previewFile(e.target,e.target.closest(".mgr").querySelector(".preview"));
 });
@@ -904,15 +950,6 @@ $("saveHome").onclick=()=>busy($("saveHome"),"Menyimpan…",async()=>{
   const settings={}; ["orgName","logoText","heroTitle","heroText","introText","aboutText","footerText"].forEach(k=>settings[k]=$(k).value.trim());
   const r=await api("saveSettings",{settings}); toast(r.message); await refresh();
 });
-$("saveLogo").onclick=()=>busy($("saveLogo"),"Mengunggah…",async()=>{
-  const f=$("logoFile").files[0]; if(!f) throw new Error("Pilih gambar logo terlebih dahulu.");
-  const url=await uploadPhoto(f,"home");
-  const r=await api("saveSettings",{settings:{logoUrl:url}}); toast(r.message||"Logo disimpan."); $("logoFile").value=""; await refresh();
-});
-$("delLogo").onclick=async()=>{
-  if(!await confirmBox("Hapus logo?","Website akan memakai teks logo cadangan.","Hapus logo")) return;
-  busy($("delLogo"),"Menghapus…",async()=>{ await api("saveSettings",{settings:{logoUrl:""}}); toast("Logo dihapus."); await refresh(); });
-};
 function addManager(m={}){
   const d=document.createElement("div"); d.className="card card-pad mgr"; d.style.boxShadow="none"; d.style.marginTop="12px";
   d.innerHTML=`<div class="grid">
@@ -994,12 +1031,13 @@ async function prepareImage(file){
   if(!out || Math.ceil(out.length*.75)>800*1024) throw new Error("Foto belum berhasil dikompres ke ukuran aman.");
   return {name:file.name.replace(/\.[^.]+$/,"")+".jpg",mimeType:"image/jpeg",data:out};
 }
-async function uploadPhoto(file,permission){
+async function uploadPhotoFull(file,permission){
   const prepared=await prepareImage(file);
   const r=await api("uploadProfilePhoto",{permission,file:prepared});
   if(!r?.url) throw new Error("Server tidak mengembalikan alamat foto.");
-  return r.url;
+  return r;
 }
+async function uploadPhoto(file,permission){ return (await uploadPhotoFull(file,permission)).url; }
 
 /* ---------- aksi (delegasi klik) ---------- */
 document.addEventListener("click",async e=>{
@@ -1056,6 +1094,173 @@ document.addEventListener("click",async e=>{
     case "mgr-del": return b.closest(".mgr").remove();
   }
 });
+
+
+/* ---------- pengaturan tampilan ---------- */
+const DISP_DEFAULT=[["intro","Pengenalan",0],["services","Akses layanan",0],["stats","Statistik",0],["answers","Jawaban aspirasi",9],["announcements","Pengumuman",4],["gallery","Galeri",8],["officers","Pengurus",0],["about","Tentang",0]];
+const clone = o => JSON.parse(JSON.stringify(o));
+const defaultDisplay = () => ({pageColor:"",sections:DISP_DEFAULT.map(([id,label,limit])=>({id,label,visible:true,title:"",description:"",limit,bgColor:""}))});
+function renderDisplay(){
+  if(!S.data.display){ return; }
+  if(!S.dispDirty) S.disp=clone(S.data.display);
+  drawDisplay();
+}
+function markDirty(v=true){ S.dispDirty=v; $("dispDirty").hidden=!v; }
+function drawDisplay(){
+  const d=S.disp; if(!d) return;
+  $("dispList").innerHTML=d.sections.map((c,i)=>`
+    <div class="card disp ${c.visible?"":"off"}" data-id="${c.id}">
+      <div class="disp-head"><b>${i+1}. ${esc(c.label)}</b>
+        <div class="disp-tools">
+          <label class="check" style="font-weight:500"><input type="checkbox" data-f="visible" ${c.visible?"checked":""}> Tampilkan</label>
+          <button class="btn secondary sm" type="button" data-act="disp-up" data-id="${c.id}" ${i===0?"disabled":""} aria-label="Naikkan">↑</button>
+          <button class="btn secondary sm" type="button" data-act="disp-down" data-id="${c.id}" ${i===d.sections.length-1?"disabled":""} aria-label="Turunkan">↓</button>
+        </div></div>
+      <div class="grid">
+        <div class="field"><label>Judul section <span class="opt">(kosong = bawaan)</span></label><input type="text" data-f="title" maxlength="120" value="${esc(c.title)}"></div>
+        ${DISP_DEFAULT.find(x=>x[0]===c.id)[2]>0?`<div class="field"><label>Jumlah item awal</label><input type="number" data-f="limit" min="1" max="24" value="${c.limit}"></div>`:`<div class="field"><label>Warna dasar section</label><div class="color-row"><input type="color" data-f="bgColor" value="${c.bgColor||"#ffffff"}"><button class="btn secondary sm" type="button" data-act="disp-clearbg" data-id="${c.id}">Bawaan</button><span class="muted small">${c.bgColor?esc(c.bgColor):"bawaan"}</span></div></div>`}
+        <div class="field full"><label>Deskripsi section <span class="opt">(opsional)</span></label><textarea data-f="description" maxlength="400" style="min-height:64px">${esc(c.description)}</textarea></div>
+        ${DISP_DEFAULT.find(x=>x[0]===c.id)[2]>0?`<div class="field full"><label>Warna dasar section</label><div class="color-row"><input type="color" data-f="bgColor" value="${c.bgColor||"#ffffff"}"><button class="btn secondary sm" type="button" data-act="disp-clearbg" data-id="${c.id}">Bawaan</button><span class="muted small">${c.bgColor?esc(c.bgColor):"bawaan"}</span></div></div>`:""}
+      </div></div>`).join("");
+  $("dispPageColor").value=d.pageColor||"#ffffff"; $("dispPageLabel").textContent=d.pageColor||"bawaan";
+  drawDispPreview();
+}
+function drawDispPreview(){
+  const d=S.disp, rows=[`<div class="pv fixed"><span>Hero</span><span>tetap</span></div>`]; let placed=false;
+  const content=["answers","announcements","gallery","officers","about"];
+  d.sections.forEach(c=>{
+    if(!placed && content.includes(c.id)){ rows.push(`<div class="pv fixed"><span>Kirim Aspirasi</span><span>tetap</span></div>`); placed=true; }
+    rows.push(`<div class="pv ${c.visible?"":"hid"}"><span>${esc(c.title||c.label)}</span><span>${c.visible?"":"disembunyikan"}</span></div>`);
+  });
+  if(!placed) rows.push(`<div class="pv fixed"><span>Kirim Aspirasi</span><span>tetap</span></div>`);
+  $("dispPreview").innerHTML=rows.join("");
+}
+$("dispList").addEventListener("input",e=>{
+  const f=e.target.dataset.f; if(!f) return;
+  const c=S.disp.sections.find(x=>x.id===e.target.closest(".disp").dataset.id);
+  if(f==="visible"){ c.visible=e.target.checked; e.target.closest(".disp").classList.toggle("off",!c.visible); }
+  else if(f==="limit") c.limit=Math.max(1,Math.min(24,parseInt(e.target.value)||1));
+  else { c[f]=e.target.value; if(f==="bgColor") e.target.parentElement.querySelector("span").textContent=e.target.value; }
+  markDirty(); drawDispPreview();
+});
+$("dispPageColor").addEventListener("input",e=>{ S.disp.pageColor=e.target.value; $("dispPageLabel").textContent=e.target.value; markDirty(); });
+$("dispPageClear").onclick=()=>{ S.disp.pageColor=""; $("dispPageColor").value="#ffffff"; $("dispPageLabel").textContent="bawaan"; markDirty(); };
+$("dispCancel").onclick=()=>{ markDirty(false); S.disp=clone(S.data.display); drawDisplay(); toast("Perubahan dibatalkan."); };
+function payloadDisplay(d){
+  return {pageColor:d.pageColor||"",sections:d.sections.map(c=>({id:c.id,visible:c.visible,title:c.title.trim(),description:c.description.trim(),limit:c.limit,bgColor:c.bgColor||""}))};
+}
+$("dispSave").onclick=()=>busy($("dispSave"),"Menyimpan…",async()=>{
+  const r=await api("saveDisplay",{display:payloadDisplay(S.disp)}); markDirty(false); toast(r.message); await refresh();
+});
+$("dispReset").onclick=async()=>{
+  if(!await confirmBox("Reset tampilan?","Urutan, judul, deskripsi, jumlah item, dan warna section kembali ke bawaan.","Reset")) return;
+  busy($("dispReset"),"Mereset…",async()=>{ const r=await api("saveDisplay",{display:payloadDisplay(defaultDisplay())}); markDirty(false); toast(r.message); await refresh(); });
+};
+
+/* ---------- manajemen gambar ---------- */
+const SLOTS=[
+ ["logo","Logo HIMASAKI","Identitas"],["pageBackground","Background seluruh halaman","Background"],["heroBackground","Background hero","Background"],
+ ["introBackground","Background pengenalan","Background"],["announcementBackground","Background pengumuman","Background"],["galleryBackground","Background galeri","Background"],
+ ["officersBackground","Background pengurus","Background"],["aboutBackground","Background tentang","Background"],["footerBackground","Background footer","Background"],
+ ["heroImage","Gambar utama hero","Gambar section"],["introImage","Gambar pengenalan","Gambar section"],["supportImage","Gambar pendukung section","Gambar section"],["decorImage","Gambar dekoratif","Gambar section"]
+];
+const isBgSlot = id => /Background$/.test(id);
+const darkSlot = id => id==="heroBackground"||id==="footerBackground";
+const slotCfg = id => (S.data.images||{})[id] || {slot:id,url:"",thumbUrl:"",position:"center",fit:"cover",ratio:"auto",overlay:isBgSlot(id)?40:0,opacity:100,brightness:100};
+function renderImages(){
+  if(!S.data.images){ return; }
+  const groups=["Identitas","Background","Gambar section"];
+  $("imgGroups").innerHTML=groups.map(g=>`<div class="sec-title">${g}</div><div class="slot-grid">`+SLOTS.filter(x=>x[2]===g).map(([id,label])=>{
+    const c=slotCfg(id), u=safeUrl(c.thumbUrl||c.url);
+    return `<div class="card slot"><div class="pic">${u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('Gambar tidak dapat dimuat'))">`:"Desain bawaan"}</div>
+      <b>${esc(label)}</b><div class="foot"><span class="badge ${c.url?"ok":"gray"}">${c.url?"Dipakai":"Bawaan"}</span><button class="btn secondary sm" type="button" data-act="img-edit" data-slot="${id}">Kelola</button></div></div>`;
+  }).join("")+"</div>").join("");
+  const d=S.data, c=d.content||[], s=d.settings||{};
+  const n=(l,x,page)=>`<div class="row"><span><b>${l}</b><small>${x}</small></span><span class="actions"><button class="btn secondary sm" type="button" data-page-link="${page}">Kelola</button></span></div>`;
+  const people=[s.founderPhoto,s.developerPhoto].filter(Boolean).length;
+  $("imgOthers").innerHTML='<div class="list">'+
+    (has("gallery")?n("Foto dan video galeri",c.filter(x=>x.type==="gallery").length+" dokumentasi","galeri"):"")+
+    (has("announcements")?n("Thumbnail pengumuman",c.filter(x=>x.type==="announcement"&&x.url).length+" pengumuman bergambar","pengumuman"):"")+
+    (has("periods")?n("Foto pengurus",(d.officers||[]).filter(o=>o.photo).length+" foto","pengurus"):"")+
+    (has("people")?n("Foto pendiri dan developer",people+" dari 2 foto terisi","pengaturan"):"")+'</div>';
+}
+let E=null;
+function openImage(slot){
+  const label=SLOTS.find(x=>x[0]===slot)[1]; const bg=isBgSlot(slot);
+  E={slot,cfg:{...slotCfg(slot)},file:null,blob:""};
+  const sel=(id,list,v,names)=>`<select id="${id}">${list.map((o,i)=>`<option value="${o}" ${o===v?"selected":""}>${names?names[i]:o}</option>`).join("")}</select>`;
+  const pos=["center","top","bottom","left","right","top left","top right","bottom left","bottom right"];
+  const posN=["Tengah","Atas","Bawah","Kiri","Kanan","Kiri atas","Kanan atas","Kiri bawah","Kanan bawah"];
+  const range=(id,l,min,max,v)=>`<div class="ctrl"><label for="${id}" style="margin:0">${l}</label><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"><output id="${id}O">${v}</output></div>`;
+  openDlg(label,`
+    <div class="prev-box" id="imgPrev" style="${bg?"min-height:170px":""}"></div>
+    <p class="small muted" style="margin:8px 0 18px">Pratinjau memakai pengaturan di bawah. Website publik berubah setelah kamu menekan Simpan.</p>
+    <div class="field"><label for="imgFile">${E.cfg.url?"Ganti gambar":"Unggah gambar"}</label><input type="file" id="imgFile" accept="image/jpeg,image/png,image/webp${slot==="logo"?"":",image/gif"}">
+      <p class="small muted" style="margin-top:6px">JPG, PNG, atau WEBP, maksimal 5 MB. Gambar lama tidak dihapus dari Drive.</p></div>
+    <div class="grid" style="margin-bottom:14px">
+      <div class="field"><label for="imgPos">Posisi gambar</label>${sel("imgPos",pos,E.cfg.position,posN)}</div>
+      <div class="field"><label for="imgFit">Mode / ukuran</label>${sel("imgFit",["cover","contain"],E.cfg.fit,["Cover (memenuhi area)","Contain (tampil utuh)"])}</div>
+      ${bg?"":`<div class="field"><label for="imgRatio">Rasio</label>${sel("imgRatio",["auto","16:9","4:3","3:2","1:1","3:4"],E.cfg.ratio,["Otomatis","16:9","4:3","3:2","1:1","3:4"])}</div>`}
+    </div>
+    ${bg?range("imgOv","Overlay (%)",0,80,E.cfg.overlay):""}
+    ${range("imgOp","Transparansi (%)",20,100,E.cfg.opacity)}
+    ${range("imgBr","Kecerahan (%)",50,150,E.cfg.brightness)}
+    <div class="dlg-foot">
+      <span>${E.cfg.url?`<button class="btn danger" type="button" data-act="img-reset">Hapus / reset ke bawaan</button>`:""}</span>
+      <span style="display:flex;gap:10px"><button class="btn secondary" type="button" onclick="closeDlg()">Batalkan</button><button class="btn" type="button" id="imgSave" data-act="img-save">Simpan dan terapkan</button></span>
+    </div>`);
+  drawImgPreview();
+}
+function drawImgPreview(){
+  const c=E.cfg, box=$("imgPrev"), src=E.blob||safeUrl(c.thumbUrl||c.url), bg=isBgSlot(E.slot);
+  if(!src){ box.innerHTML='<div class="prev-sample">Belum ada gambar — website memakai desain bawaan</div>'; return; }
+  const filt=`filter:brightness(${c.brightness}%);opacity:${c.opacity/100}`;
+  if(bg){
+    const ov=(darkSlot(E.slot)?"rgba(20,43,69,":"rgba(255,255,255,")+(c.overlay/100)+")";
+    box.innerHTML=`<div class="bg-layer" style="background-image:url('${src}');background-size:${c.fit};background-position:${c.position};${filt}"></div><div class="bg-ov" style="background:${ov}"></div><div class="prev-sample ${darkSlot(E.slot)?"dark":""}">Contoh teks di atas background</div>`;
+  }else{
+    const r=c.ratio!=="auto"?`aspect-ratio:${c.ratio.replace(":","/")};width:${E.slot==="logo"?"140px":"100%"};`:(E.slot==="logo"?"width:140px;aspect-ratio:1;":"");
+    box.innerHTML=`<img src="${src}" alt="Pratinjau" style="${r}object-fit:${c.fit};object-position:${c.position};${filt}">`;
+  }
+}
+document.addEventListener("input",e=>{
+  if(!E || !$("imgPrev")) return;
+  const map={imgPos:"position",imgFit:"fit",imgRatio:"ratio",imgOv:"overlay",imgOp:"opacity",imgBr:"brightness"}, k=map[e.target.id];
+  if(!k) return;
+  E.cfg[k] = e.target.type==="range" ? +e.target.value : e.target.value;
+  const o=$(e.target.id+"O"); if(o) o.textContent=e.target.value;
+  drawImgPreview();
+});
+document.addEventListener("change",e=>{
+  if(e.target.id!=="imgFile" || !E) return;
+  const f=e.target.files[0]; if(!f) return;
+  if(!["image/jpeg","image/png","image/webp","image/gif"].includes(f.type)){ e.target.value=""; return toast("Format gambar harus JPG, PNG, WEBP, atau GIF.",true); }
+  if(f.size>5*1024*1024){ e.target.value=""; return toast("Ukuran gambar maksimal 5 MB.",true); }
+  E.file=f; if(E.blob) URL.revokeObjectURL(E.blob); E.blob=URL.createObjectURL(f); drawImgPreview();
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act;
+  if(a==="disp-up"||a==="disp-down"){
+    const i=S.disp.sections.findIndex(x=>x.id===b.dataset.id), j=a==="disp-up"?i-1:i+1;
+    if(j<0||j>=S.disp.sections.length) return;
+    [S.disp.sections[i],S.disp.sections[j]]=[S.disp.sections[j],S.disp.sections[i]]; markDirty(); drawDisplay();
+  }
+  if(a==="disp-clearbg"){ S.disp.sections.find(x=>x.id===b.dataset.id).bgColor=""; markDirty(); drawDisplay(); }
+  if(a==="img-edit") openImage(b.dataset.slot);
+  if(a==="img-save") busy(b,"Menyimpan…",async()=>{
+    const c=E.cfg; let url="", fileId="";
+    if(E.file){ b.textContent="Mengunggah…"; const up=await uploadPhotoFull(E.file,"home"); url=up.url; fileId=up.fileId||""; }
+    else if(!c.url) throw new Error("Pilih gambar terlebih dahulu.");
+    const r=await api("saveImage",{image:{slot:E.slot,url,fileId,position:c.position,fit:c.fit,ratio:c.ratio,overlay:c.overlay,opacity:c.opacity,brightness:c.brightness}});
+    toast(r.message); closeDlg(); await refresh();
+  });
+  if(a==="img-reset"){
+    if(!await confirmBox("Kembalikan ke bawaan?","Website memakai desain bawaan untuk bagian ini. File gambar tetap aman di Google Drive.","Kembalikan")) return;
+    busy(b,"…",async()=>{ const r=await api("resetImage",{slot:E.slot}); toast(r.message); closeDlg(); await refresh(); });
+  }
+});
+dlg.addEventListener("close",()=>{ if(E?.blob) URL.revokeObjectURL(E.blob); E=null; });
 
 /* ---------- mulai ---------- */
 $("accessCode").addEventListener("input",e=>{ e.target.value=e.target.value.toUpperCase(); });

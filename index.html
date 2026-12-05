@@ -106,12 +106,10 @@ section{padding:84px 0}
 .flow .n{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font:600 14px var(--font);color:#fff}
 
 /* ============ 6. STATS ============ */
-.stats{background:var(--white);border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:30px 24px;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0;padding-left:0}
-.stat strong{display:block;font:600 36px/1 var(--serif);color:var(--navy);font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{padding:26px 24px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.stat strong{display:block;font:600 38px/1 var(--serif);color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;font-size:13.5px;color:var(--muted)}
 
 /* ============ 7. INTRO ============ */
 .intro-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
@@ -246,9 +244,31 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot-brand .logo{background:#fff;color:var(--navy)}
 .copyright{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#9FB2C7}
 
+/* ============ 15b. LAYOUT, LAYANAN, LATAR ============ */
+main{display:flex;flex-direction:column}
+[data-off]{display:none!important}
+.has-bg{position:relative;isolation:isolate}
+.bg-layer,.bg-ov{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bg-layer{background-repeat:no-repeat}
+.page-bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.has-pagebg section:not(.hero){background:transparent!important}
+body.has-pagebg .alt{border-color:transparent}
+.sec-figure{margin:28px 0 0;border-radius:var(--radius-lg);overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.sec-figure img{width:100%;height:auto;max-height:420px;display:block}
+.sec-desc{margin-top:12px;color:var(--muted);max-width:620px}
+.explore{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ex{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px 24px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.ex:hover{border-color:var(--navy);box-shadow:var(--shadow);text-decoration:none}
+.ex b{font:600 19px var(--serif);color:var(--navy)}
+.ex span{font-size:14.5px;color:var(--muted);padding-right:28px}
+.ex em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--blue);margin-top:6px}
+.ex i{position:absolute;right:22px;top:24px;font-style:normal;color:var(--blue);font-size:20px;transition:transform .15s}
+.ex:hover i{transform:translateX(3px)}
+
 /* ============ 16. RESPONSIVE ============ */
 @media (max-width:1020px){
   .hero .wrap,.intro-grid,.form-grid,.about-grid{grid-template-columns:1fr;gap:36px}
+  .explore{grid-template-columns:repeat(2,1fr)}
   .grid-gallery,.people{grid-template-columns:repeat(3,1fr)}
   .answer,.track.expanded .answer{flex-basis:calc((100% - var(--gap))/2)}
   .menu a{padding:8px 8px;font-size:13.5px}
@@ -264,12 +284,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 @media (max-width:720px){
   section{padding:60px 0}
   .hero .wrap{padding-block:48px}
-  .stats .wrap{grid-template-columns:1fr 1fr}
-  .stat{padding:22px 16px;border-left:0;border-top:1px solid var(--line)}
-  .stat:nth-child(-n+2){border-top:0}
-  .stat:nth-child(odd){padding-left:0}
-  .stat strong{font-size:30px}
   .pillars{grid-template-columns:1fr}
+  .explore{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat strong{font-size:30px}
   .form-card{padding:22px}
   .answer,.track.expanded .answer{flex-basis:88%}
   .track.expanded .answer{flex-basis:100%}
@@ -281,7 +299,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .dlg-body{padding:0 20px 24px}
   .brand-org{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 
@@ -304,11 +322,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
     <nav class="menu" id="menu" aria-label="Navigasi utama">
       <a href="#top" data-sec="top">Beranda</a>
       <a href="#aspirasi" data-sec="aspirasi">Kirim Aspirasi</a>
-      <a href="#jawaban" data-sec="jawaban">Jawaban Aspirasi</a>
-      <a href="#pengumuman" data-sec="pengumuman">Pengumuman</a>
-      <a href="#galeri" data-sec="galeri">Galeri</a>
-      <a href="#pengurus" data-sec="pengurus">Pengurus</a>
-      <a href="#tentang" data-sec="tentang">Tentang</a>
+      <a href="#jawaban" data-sec="jawaban" data-key="answers">Jawaban Aspirasi</a>
+      <a href="#pengumuman" data-sec="pengumuman" data-key="announcements">Pengumuman</a>
+      <a href="#galeri" data-sec="galeri" data-key="gallery">Galeri</a>
+      <a href="#pengurus" data-sec="pengurus" data-key="officers">Pengurus</a>
+      <a href="#tentang" data-sec="tentang" data-key="about">Tentang</a>
     </nav>
   </div>
 </header>
@@ -341,18 +359,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   </div>
 </section>
 
-<!-- ============ STATISTIK ============ -->
-<div class="stats" id="stats" hidden>
-  <div class="wrap">
-    <div class="stat"><strong id="stTotal">0</strong><span>Total aspirasi</span></div>
-    <div class="stat"><strong id="stDone">0</strong><span>Aspirasi selesai</span></div>
-    <div class="stat"><strong id="stProc">0</strong><span>Aspirasi diproses</span></div>
-    <div class="stat"><strong id="stAnn">0</strong><span>Pengumuman aktif</span></div>
-  </div>
-</div>
-
-<!-- ============ PENGANTAR ============ -->
-<section id="pengantar">
+<!-- ============ PENGENALAN ============ -->
+<section id="pengantar" data-key="intro">
   <div class="wrap intro-grid">
     <div>
       <p class="eyebrow">Tentang Platform</p>
@@ -365,12 +373,44 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <div class="pillar"><h3>Terjaga</h3><p>Pengiriman anonim tidak menyimpan nama.</p></div>
         <div class="pillar"><h3>Ditindaklanjuti</h3><p>Aspirasi ditinjau dan dijawab oleh pengurus.</p></div>
       </div>
+      <figure class="sec-figure" id="introFig" hidden></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AKSES LAYANAN ============ -->
+<section id="layanan" class="alt" data-key="services">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Akses Layanan</p><h2>Apa yang ingin kamu lakukan?</h2></div></div>
+    <div class="explore">
+      <a class="ex" href="#aspirasi"><b>Kirim Aspirasi</b><span>Sampaikan kritik, saran, atau ide secara anonim maupun dengan nama.</span><i aria-hidden="true">→</i></a>
+      <a class="ex" data-key="answers" href="#jawaban"><b>Jawaban Aspirasi</b><span>Tanggapan resmi pengurus atas aspirasi mahasiswa.</span><em id="cnt-jawaban"></em><i aria-hidden="true">→</i></a>
+      <a class="ex" data-key="announcements" href="#pengumuman"><b>Pengumuman</b><span>Informasi dan kegiatan terbaru HIMASAKI.</span><em id="cnt-pengumuman"></em><i aria-hidden="true">→</i></a>
+      <a class="ex" data-key="gallery" href="#galeri"><b>Galeri</b><span>Dokumentasi foto dan video kegiatan.</span><em id="cnt-galeri"></em><i aria-hidden="true">→</i></a>
+      <a class="ex" data-key="officers" href="#pengurus"><b>Struktur Pengurus</b><span>Susunan kepengurusan HIMASAKI per periode.</span><i aria-hidden="true">→</i></a>
+      <a class="ex" data-key="about" href="#tentang"><b>Tentang HIMASAKI</b><span>Organisasi, pendiri, developer, dan pengelola.</span><i aria-hidden="true">→</i></a>
+    </div>
+    <figure class="sec-figure" id="supportFig" hidden></figure>
+  </div>
+</section>
+
+<!-- ============ STATISTIK ============ -->
+<section id="statistik" data-key="stats" hidden>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Statistik</p><h2>SUARA HIMASAKI dalam angka</h2></div></div>
+    <div class="stats-grid">
+      <div class="stat"><strong id="stTotal">0</strong><span>Total aspirasi</span></div>
+      <div class="stat"><strong id="stProc">0</strong><span>Aspirasi diproses</span></div>
+      <div class="stat"><strong id="stDone">0</strong><span>Aspirasi selesai</span></div>
+      <div class="stat"><strong id="stPub">0</strong><span>Jawaban dipublikasikan</span></div>
+      <div class="stat"><strong id="stAnn">0</strong><span>Pengumuman aktif</span></div>
+      <div class="stat"><strong id="stGal">0</strong><span>Dokumentasi</span></div>
     </div>
   </div>
 </section>
 
 <!-- ============ FORMULIR ============ -->
-<section id="aspirasi" class="alt">
+<section class="alt" id="aspirasi">
   <div class="wrap form-grid">
     <div class="form-aside">
       <p class="eyebrow">Kirim Aspirasi</p>
@@ -381,6 +421,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <li>Sertakan saran perbaikan bila ada.</li>
         <li>Pilih anonim jika tidak ingin identitasmu tercatat.</li>
       </ul>
+      <figure class="sec-figure" id="decorFig" hidden aria-hidden="true"></figure>
     </div>
 
     <div class="card form-card">
@@ -426,7 +467,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 </section>
 
 <!-- ============ JAWABAN ============ -->
-<section id="jawaban">
+<section id="jawaban" data-key="answers">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -449,7 +490,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 </section>
 
 <!-- ============ PENGUMUMAN ============ -->
-<section id="pengumuman" class="alt">
+<section class="alt" id="pengumuman" data-key="announcements">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -465,7 +506,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 </section>
 
 <!-- ============ GALERI ============ -->
-<section id="galeri">
+<section id="galeri" data-key="gallery">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -482,7 +523,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 </section>
 
 <!-- ============ PENGURUS ============ -->
-<section id="pengurus" class="alt">
+<section class="alt" id="pengurus" data-key="officers">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -496,7 +537,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 </section>
 
 <!-- ============ TENTANG ============ -->
-<section id="tentang">
+<section id="tentang" data-key="about">
   <div class="wrap about-grid">
     <div>
       <p class="eyebrow">Tentang</p>
@@ -532,16 +573,16 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <h4>Navigasi</h4>
         <ul>
           <li><a href="#aspirasi">Kirim Aspirasi</a></li>
-          <li><a href="#jawaban">Jawaban Aspirasi</a></li>
-          <li><a href="#pengumuman">Pengumuman</a></li>
-          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#jawaban" data-key="answers">Jawaban Aspirasi</a></li>
+          <li><a href="#pengumuman" data-key="announcements">Pengumuman</a></li>
+          <li><a href="#galeri" data-key="gallery">Galeri</a></li>
         </ul>
       </div>
       <div>
         <h4>Organisasi</h4>
         <ul>
-          <li><a href="#pengurus">Pengurus</a></li>
-          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#pengurus" data-key="officers">Pengurus</a></li>
+          <li><a href="#tentang" data-key="about">Tentang</a></li>
           <li><a href="#top">Kembali ke atas ↑</a></li>
         </ul>
       </div>
@@ -561,7 +602,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 /* =====================================================
    SUARA HIMASAKI — Frontend publik
    ===================================================== */
-const API = "https://script.google.com/macros/s/AKfycbyevMVdLLa3Bm9R2H2_-dm5h5ZR1bf44G-mp32tEB4GP1yxdoNopcLW6esKJMmBHX4GJA/exec";
+const API = "https://script.google.com/macros/s/AKfycbxazAo9ag76bXOslOki8xoFcWOtoCBeIR9yN1FZiBZ1Rm9skTqbuTM8TXnAzEE4nJ_8WQ/exec";
 const DEFAULT_CATEGORIES = ["Kritik","Saran","Ide dan Gagasan","Pertanyaan","Apresiasi","Lainnya"];
 const PAGE = {news:4, gallery:8};
 
@@ -636,18 +677,15 @@ burger.addEventListener("click",()=>{
 });
 menu.addEventListener("click",e=>{ if(e.target.closest("a")){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); } });
 
-(function spy(){
-  const links = [...menu.querySelectorAll("a[data-sec]")];
-  const map = new Map(links.map(a=>[a.dataset.sec,a]));
-  const io = new IntersectionObserver(entries=>{
-    entries.forEach(en=>{
-      if(!en.isIntersecting) return;
-      links.forEach(a=>a.classList.remove("active"));
-      const a = map.get(en.target.id); if(a) a.classList.add("active");
-    });
-  },{rootMargin:"-45% 0px -50% 0px"});
-  map.forEach((_,id)=>{ const s=$(id); if(s) io.observe(s); });
-})();
+/* ---------- penanda menu aktif saat menggulir ---------- */
+const navLinks=[...menu.querySelectorAll("a[data-sec]")];
+const spy = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    navLinks.forEach(a=>{ const on=a.dataset.sec===en.target.id; a.classList.toggle("active",on); on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"); });
+  });
+},{rootMargin:"-45% 0px -50% 0px"});
+["top","aspirasi","jawaban","pengumuman","galeri","pengurus","tentang"].forEach(id=>{ const el=$(id); if(el) spy.observe(el); });
 
 /* ---------- dialog ---------- */
 const dlg=$("dlg");
@@ -659,6 +697,8 @@ dlg.addEventListener("close",()=>{ $("dlgBody").innerHTML=""; });   // menghenti
 function mediaHtml(item){
   const url = safeUrl(item.mediaUrl||item.url);
   if(!url) return "";
+  if(item.mediaType==="youtube")
+    return `<div class="dlg-media"><iframe src="${esc(url)}" allow="autoplay; fullscreen" allowfullscreen title="${esc(item.title)}"></iframe></div>`;
   if(item.mediaType==="video"){
     return /drive\.google\.com/.test(url)
       ? `<div class="dlg-media"><iframe src="${esc(url)}" allow="autoplay; fullscreen" allowfullscreen title="${esc(item.title)}"></iframe></div>`
@@ -684,14 +724,117 @@ function applySettings(s){
 }
 function applyStats(st){
   if(!st) return;
-  $("stTotal").textContent = nf.format(st.totalAspirations||0);
-  $("stDone").textContent  = nf.format(st.doneAspirations||0);
-  $("stProc").textContent  = nf.format(st.processedAspirations||0);
-  $("stAnn").textContent   = nf.format(st.activeAnnouncements||0);
-  $("stats").hidden = false;
+  const set=(id,v)=>{ $(id).textContent = nf.format(v||0); };
+  set("stTotal",st.totalAspirations); set("stProc",st.processedAspirations); set("stDone",st.doneAspirations);
+  set("stPub",st.publishedAnswers); set("stAnn",st.activeAnnouncements); set("stGal",st.totalGallery);
+  state.statsReady = true; $("statistik").hidden = !!$("statistik").dataset.off;
 }
+
+/* ---------- gambar website (diatur dari admin) ---------- */
+const RATIO = r => r && r!=="auto" ? r.replace(":","/") : "";
+function imgStyle(c){
+  return `object-fit:${c.fit||"cover"};object-position:${c.position||"center"};opacity:${(c.opacity??100)/100};filter:brightness(${c.brightness??100}%);` +
+         (RATIO(c.ratio)?`aspect-ratio:${RATIO(c.ratio)};`:"");
+}
+function loadImg(c){
+  return new Promise(res=>{
+    const list=[c.thumbUrl,c.url].filter(safeUrl);
+    (function next(){
+      const u=list.shift(); if(!u) return res("");
+      const i=new Image(); i.referrerPolicy="no-referrer"; i.onload=()=>res(u); i.onerror=next; i.src=u;
+    })();
+  });
+}
+async function paintBg(el,c,dark){
+  if(!el||!c||!c.url) return;
+  const u=await loadImg(c); if(!u) return;
+  el.querySelectorAll(":scope > .bg-layer, :scope > .bg-ov").forEach(n=>n.remove());
+  el.classList.add("has-bg");
+  const layer=document.createElement("div"); layer.className="bg-layer"; layer.setAttribute("aria-hidden","true");
+  Object.assign(layer.style,{backgroundImage:`url("${u}")`,backgroundSize:c.fit||"cover",backgroundPosition:c.position||"center",
+    opacity:(c.opacity??100)/100,filter:`brightness(${c.brightness??100}%)`});
+  const ov=document.createElement("div"); ov.className="bg-ov";
+  ov.style.background=(dark?"rgba(20,43,69,":"rgba(255,255,255,")+((c.overlay??0)/100)+")";
+  el.prepend(ov); el.prepend(layer);
+}
+function figure(id,c,alt){
+  const el=$(id); if(!el) return;
+  if(!c||!c.url){ el.hidden=true; el.innerHTML=""; return; }
+  el.hidden=false;
+  el.innerHTML=`<img src="${esc(safeUrl(c.thumbUrl)||safeUrl(c.url))}" ${safeUrl(c.url)&&c.thumbUrl!==c.url?`data-alt="${esc(c.url)}"`:""} alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" style="${esc(imgStyle(c))}">`;
+}
+let HERO_IMG=null;
+function applyImages(img){
+  if(!img) return;
+  // gambar utama hero: prioritas di atas foto galeri
+  HERO_IMG = img.heroImage && img.heroImage.url ? img.heroImage : null;
+  if(HERO_IMG){
+    const c=HERO_IMG, hv=$("heroVisual"); hv.style.aspectRatio = RATIO(c.ratio)||"";
+    hv.innerHTML=`<img src="${esc(safeUrl(c.thumbUrl)||safeUrl(c.url))}" ${safeUrl(c.url)&&c.thumbUrl!==c.url?`data-alt="${esc(c.url)}"`:""} alt="" style="width:100%;height:100%;${esc(imgStyle(c).replace(/aspect-ratio:[^;]+;/,""))}" referrerpolicy="no-referrer">`;
+  }
+  paintBg($("top"),img.heroBackground,true);
+  paintBg($("pengantar"),img.introBackground,false);
+  paintBg($("pengumuman"),img.announcementBackground,false);
+  paintBg($("galeri"),img.galleryBackground,false);
+  paintBg($("pengurus"),img.officersBackground,false);
+  paintBg($("tentang"),img.aboutBackground,false);
+  paintBg(document.querySelector("footer"),img.footerBackground,true);
+  figure("introFig",img.introImage,"Ilustrasi pengenalan");
+  figure("supportFig",img.supportImage,"Gambar pendukung");
+  figure("decorFig",img.decorImage,"");
+  const pb=img.pageBackground;
+  if(pb && pb.url){
+    loadImg(pb).then(u=>{
+      if(!u) return;
+      const box=document.createElement("div"); box.className="page-bg"; box.setAttribute("aria-hidden","true");
+      box.innerHTML='<div class="bg-layer"></div><div class="bg-ov"></div>';
+      Object.assign(box.firstChild.style,{backgroundImage:`url("${u}")`,backgroundSize:pb.fit||"cover",backgroundPosition:pb.position||"center",opacity:(pb.opacity??100)/100,filter:`brightness(${pb.brightness??100}%)`});
+      box.lastChild.style.background="rgba(255,255,255,"+((pb.overlay??0)/100)+")";
+      document.body.prepend(box); document.body.classList.add("has-pagebg");
+    });
+  }
+}
+
+/* ---------- konfigurasi tampilan section (diatur dari admin) ---------- */
+const KEY_ID = {intro:"pengantar",services:"layanan",stats:"statistik",answers:"jawaban",announcements:"pengumuman",gallery:"galeri",officers:"pengurus",about:"tentang"};
+const LIMIT = {answers:9, announcements:4, gallery:8};
+function applyDisplay(cfg){
+  if(!cfg || !Array.isArray(cfg.sections)) return;
+  const off=new Set(), order={};
+  cfg.sections.forEach((c,i)=>{
+    const el=$(KEY_ID[c.id]); if(!el) return;
+    order[c.id]=(i+1)*10; el.style.order=order[c.id];
+    if(c.visible===false){ off.add(c.id); el.dataset.off="1"; } else delete el.dataset.off;
+    if(c.limit && LIMIT[c.id]) LIMIT[c.id]=c.limit;
+    if(c.bgColor) el.style.background=c.bgColor;
+    const h2=el.querySelector("h2");
+    if(h2 && c.title) h2.textContent=c.title;
+    if(h2 && c.description){
+      let p=el.querySelector(".sec-desc");
+      if(!p){ p=document.createElement("p"); p.className="sec-desc"; h2.insertAdjacentElement("afterend",p); }
+      p.textContent=c.description;
+    }
+  });
+  // formulir aspirasi selalu tampil, tepat sebelum section konten pertama
+  const firstContent=["answers","announcements","gallery","officers","about"].map(k=>order[k]).filter(Boolean).sort((a,b)=>a-b)[0];
+  const form=$("aspirasi"); form.style.order = firstContent ? firstContent-5 : 900;
+  // latar selang-seling mengikuti urutan yang tampil
+  const visible=[...document.querySelectorAll("main > section:not(.hero)")]
+    .filter(el=>!el.dataset.off).sort((a,b)=>(+a.style.order||0)-(+b.style.order||0));
+  visible.forEach((el,i)=>el.classList.toggle("alt",i%2===1));
+  if(cfg.pageColor) document.body.style.background=cfg.pageColor;
+  // sembunyikan tautan ke section yang dimatikan
+  document.querySelectorAll("[data-key]").forEach(el=>{
+    if(el.tagName==="SECTION") return;
+    const hide=off.has(el.dataset.key);
+    (el.closest("li")||el).toggleAttribute("data-off",hide);
+  });
+  $("statistik").hidden = !state.statsReady || off.has("stats");
+}
+
 function applyHeroVisual(gallery){
-  const first = (gallery||[]).find(g=>g.mediaType!=="video" && safeUrl(g.thumbUrl||g.url));
+  if(HERO_IMG) return;
+  const first = (gallery||[]).find(g=>g.mediaType==="image" && safeUrl(g.thumbUrl||g.url));
   if(!first) return;
   $("heroVisual").innerHTML = imgTag(first.thumbUrl, first.url, first.title) +
     `<figcaption>${esc(first.title)}${first.category?` · ${esc(first.category)}`:""}</figcaption>`;
@@ -756,16 +899,15 @@ function renderAnswers(list){
     track.innerHTML = '<div class="empty" style="flex:1">Belum ada jawaban yang dipublikasikan.</div>';
     return;
   }
-  const recent = state.answers.slice(0, 9);
   track.innerHTML = state.answers.map((a,i)=>`
-    <article class="card answer" ${i>=9?'data-extra hidden':''}>
+    <article class="card answer" ${i>=LIMIT.answers?'data-extra hidden':''}>
       <div class="meta"><span class="chip">${esc(a.category)}</span><time>${esc(fmtDate(a.date))}</time></div>
       <h3>${esc(a.title)}</h3>
       <p class="reply">${esc(a.answer)}</p>
       <button class="more" type="button" data-ans="${i}">Baca selengkapnya</button>
     </article>`).join("");
   $("ansBar").hidden = false;
-  $("ansAllWrap").hidden = state.answers.length<=3;
+  $("ansAllWrap").hidden = state.answers.length<=Math.min(3,LIMIT.answers);
   syncCarousel();
 }
 function syncCarousel(){
@@ -828,8 +970,8 @@ function renderGallery(){
   if(!list.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">Belum ada dokumentasi.</div>'; $("galMoreWrap").hidden=true; return; }
   box.innerHTML = list.slice(0,state.galShown).map((g,i)=>`
     <button class="tile" type="button" data-g="${i}" aria-label="Buka ${esc(g.title)}">
-      <span class="tile-media">${g.mediaType==="video" ? ph("Video") : imgTag(g.thumbUrl,g.url,g.title)}
-        ${g.mediaType==="video"?'<span class="play"><i>▶</i></span>':""}</span>
+      <span class="tile-media">${g.mediaType==="video" ? ph("Video") : g.mediaType==="youtube" ? imgTag(g.thumbUrl,"",g.title) : imgTag(g.thumbUrl,g.url,g.title)}
+        ${g.mediaType==="video"||g.mediaType==="youtube"?'<span class="play"><i>▶</i></span>':""}</span>
       <span class="tile-body"><b>${esc(g.title)}</b><small>${esc(g.category||"")}${g.category&&g.date?" · ":""}${esc(fmtDate(g.date))}</small></span>
     </button>`).join("");
   $("galMoreWrap").hidden = state.galShown>=list.length;
@@ -919,7 +1061,12 @@ async function load(){
   }
 
   applySettings(data.settings||{});
+  applyImages(data.images);
+  applyDisplay(data.display);
+  PAGE.news=LIMIT.announcements; PAGE.gallery=LIMIT.gallery;
+  state.newsShown=PAGE.news; state.galShown=PAGE.gallery;
   applyStats(data.stats);
+  applyDisplay(data.display);
   renderCategories(data.categories);
 
   state.news = (data.announcements||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -931,6 +1078,8 @@ async function load(){
   applyHeroVisual(state.gallery);
   renderAnswers(data.answers);
   renderNews(); renderGallery(); renderOfficers(); renderProfiles(data.people);
+  const cnt=(id,n,word)=>{ const el=$(id); if(el) el.textContent = n ? n+" "+word : ""; };
+  cnt("cnt-jawaban",state.answers.length,"jawaban"); cnt("cnt-pengumuman",state.news.length,"pengumuman"); cnt("cnt-galeri",state.gallery.length,"dokumentasi");
 }
 syncIdentity();
 load();
