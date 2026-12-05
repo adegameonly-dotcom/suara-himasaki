@@ -414,7 +414,7 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
       <a href="#galeri" data-sec="galeri" data-key="gallery">Galeri</a>
       <a href="#pengurus" data-sec="pengurus" data-key="officers">Struktur</a>
       <a href="#tentang" data-sec="tentang" data-key="about">Tentang</a>
-      <a href="#pengembang" data-sec="pengembang" id="navDev" hidden>Pengembang</a>
+      <a href="#pengembang" data-sec="pengembang" id="navDev">Pengembang</a>
       <a class="cta" href="#aspirasi">&#9992;&#xFE0E; Kirim Aspirasi</a>
     </nav>
   </div>
@@ -477,7 +477,7 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
       <a class="ex" data-key="officers" href="#pengurus"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c3 .2 5 2.3 5 5.8"/></svg><b>Struktur</b><span>Organisasi</span></a>
       <a class="ex" data-key="about" href="#tentang"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><b>Tentang</b><span>HIMASAKI</span></a>
       <a class="ex" href="#apresiasi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/></svg><b>Apresiasi</b><span>Untuk Kita</span></a>
-      <a class="ex" id="cardDev" href="#pengembang" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b>Pengembang</b><span>Pembuat Website</span></a>
+      <a class="ex" id="cardDev" href="#pengembang"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b>Pengembang</b><span>Pembuat Website</span></a>
       <em id="cnt-jawaban" hidden></em>
     </div>
     <figure class="sec-figure" id="supportFig" hidden></figure>
@@ -1150,10 +1150,9 @@ function renderProfiles(p){
 
 function renderDeveloper(p){
   p=p||{}; const has=!!p.developerName;
-  ["cardDev","navDev"].forEach(id=>{ const el=$(id); if(el) el.hidden=!has; });
   $("devCard").innerHTML = has ? `<div class="card dev-card">${avatar(p.developerPhoto,p.developerName)}
     <div><small>Pengembang website</small><b>${esc(p.developerName)}</b>${p.developerDescription?`<p>${esc(p.developerDescription)}</p>`:""}</div></div>`
-    : '<div class="empty">Data pengembang belum diisi.</div>';
+    : '<div class="empty">Profil pengembang akan segera ditampilkan.</div>';
   const f=$("footDev"); f.hidden=!has; f.textContent = has ? "Dikembangkan oleh "+p.developerName : "";
 }
 function renderPreview(){
