@@ -9,7 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 /* ============ 1. DESIGN TOKENS ============ */
@@ -300,6 +300,60 @@ body.has-pagebg .alt{border-color:transparent}
   .brand-org{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ============ THEME v2 — Navy & Putih (sesuai desain) ============ */
+:root{--navy:#0B2A5B;--blue:#1A47A8;--soft:#EAF0FA;--off:#F5F8FD;--line:#E3EAF5;
+  --radius:12px;--radius-lg:16px;--shadow:0 6px 24px rgba(11,42,91,.08);
+  --serif:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--header-h:76px}
+body{font-family:"Inter",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:-.015em}
+.site-header{background:#fff;border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.logo{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--navy);border:2.5px solid var(--navy);font:800 15px var(--serif)}
+.brand-name{font:800 19px/1.15 var(--serif);letter-spacing:.01em;color:var(--navy)}
+.brand-org{display:none}
+.menu{gap:6px}
+.menu a{font-weight:500;color:#1C2A44}
+.menu a.active{color:var(--navy);font-weight:700;box-shadow:inset 0 -3px 0 var(--navy)}
+.menu a.cta{background:var(--navy);color:#fff;border-radius:999px;padding:11px 22px;font-weight:600;box-shadow:0 4px 14px rgba(11,42,91,.25)}
+.menu a.cta.active{box-shadow:0 4px 14px rgba(11,42,91,.25)}
+.btn{border-radius:999px;background:var(--navy);border-color:var(--navy);font-weight:600;padding:14px 28px}
+.btn.secondary{background:#fff;border-color:var(--line);color:var(--navy)}
+.hero{background:linear-gradient(180deg,#fff 0%,#EEF3FB 100%);color:var(--navy);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-12%;bottom:-62%;width:78%;height:100%;background:var(--navy);border-radius:50%;z-index:0}
+.hero .wrap{position:relative;z-index:1;padding-block:84px 120px;gap:40px}
+.hero h1{color:var(--navy);font-size:clamp(38px,5.4vw,62px);font-weight:800;line-height:1.08;max-width:560px}
+.hero h1::after{content:"";display:none}
+.hero p.lead{color:#1C2A44;font-size:clamp(18px,2vw,24px);font-weight:500;max-width:420px}
+.hero-visual{background:#fff;border:0;border-radius:20px;box-shadow:0 18px 50px rgba(11,42,91,.22)}
+.flow h3{color:var(--navy)}.flow li{color:#3B4A63}.flow li b{color:var(--navy)}
+.flow .n{background:var(--navy);color:#fff;border:0}
+#layanan{padding:0 0 56px;background:transparent;border:0;margin-top:-64px;position:relative;z-index:3}
+.explore{grid-template-columns:repeat(6,1fr);gap:14px}
+.ex{align-items:center;text-align:center;gap:4px;padding:22px 12px 18px;border:0;border-radius:14px;box-shadow:var(--shadow);color:var(--navy)}
+.ex svg{margin-bottom:8px;color:var(--navy)}
+.ex b{font:600 15px var(--serif);color:var(--navy)}
+.ex span{padding:0;font-size:13px;color:#3B4A63}
+.ex i{display:none}.ex em{display:none}
+.ex:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(11,42,91,.16)}
+section{padding:72px 0}
+.alt{background:var(--off);border-block:0}
+.eyebrow{color:var(--blue)}
+.sec-head h2{font-size:clamp(26px,3vw,34px)}
+.news{border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;background:#fff;box-shadow:var(--shadow);padding:0 24px}
+.news-item{padding:20px 0}
+.news-item h3{font-size:19px}
+.news-thumb{border-radius:10px}
+.tile{border:0;border-radius:14px;box-shadow:var(--shadow)}
+.card{border-radius:16px;box-shadow:var(--shadow);border:0}
+footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
+.foot-brand{font-family:var(--serif);font-weight:800}
+.foot-brand .logo{background:transparent;color:#fff;border-color:#fff}
+.social{display:flex;gap:14px;margin-top:16px}
+.social a{color:#fff;display:inline-flex}.social a[hidden]{display:none}
+.social a:hover{opacity:.8}
+@media(max-width:1000px){.explore{grid-template-columns:repeat(3,1fr)}.hero::after{width:120%;right:-30%}}
+@media(max-width:620px){.explore{grid-template-columns:repeat(2,1fr)}.hero .wrap{padding-block:48px 90px}
+  .brand-name{font-size:16px}.menu a.cta{border-radius:12px}}
 </style>
 </head>
 
@@ -312,7 +366,7 @@ body.has-pagebg .alt{border-color:transparent}
     <a class="brand" href="#top" aria-label="SUARA HIMASAKI — Beranda">
       <span class="logo" id="logo">HK</span>
       <span class="brand-text">
-        <span class="brand-name">SUARA HIMASAKI</span>
+        <span class="brand-name">SUARA<br>HIMASAKI</span>
         <span class="brand-org" id="orgName">SAINS KIMIA · HIMASAKI</span>
       </span>
     </a>
@@ -321,12 +375,13 @@ body.has-pagebg .alt{border-color:transparent}
 
     <nav class="menu" id="menu" aria-label="Navigasi utama">
       <a href="#top" data-sec="top">Beranda</a>
-      <a href="#aspirasi" data-sec="aspirasi">Kirim Aspirasi</a>
-      <a href="#jawaban" data-sec="jawaban" data-key="answers">Jawaban Aspirasi</a>
+      <a href="#aspirasi" data-sec="aspirasi">Aspirasi</a>
+      <a href="#jawaban" data-sec="jawaban" data-key="answers">Jawaban</a>
       <a href="#pengumuman" data-sec="pengumuman" data-key="announcements">Pengumuman</a>
       <a href="#galeri" data-sec="galeri" data-key="gallery">Galeri</a>
-      <a href="#pengurus" data-sec="pengurus" data-key="officers">Pengurus</a>
+      <a href="#pengurus" data-sec="pengurus" data-key="officers">Struktur</a>
       <a href="#tentang" data-sec="tentang" data-key="about">Tentang</a>
+      <a class="cta" href="#aspirasi">&#9992;&#xFE0E; Kirim Aspirasi</a>
     </nav>
   </div>
 </header>
@@ -337,12 +392,10 @@ body.has-pagebg .alt{border-color:transparent}
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <p class="eyebrow" style="color:#9FC0DD">Portal Aspirasi Mahasiswa</p>
-      <h1 id="heroTitle">Suaramu Berarti untuk HIMASAKI.</h1>
-      <p class="lead" id="heroText">Ruang aspirasi, informasi, dan dokumentasi mahasiswa Sains Kimia.</p>
+            <h1 id="heroTitle">Suaramu berarti untuk HIMASAKI.</h1>
+      <p class="lead" id="heroText">Ruang komunikasi mahasiswa Sains Kimia.</p>
       <div class="hero-actions">
-        <a class="btn light" href="#aspirasi">Sampaikan Aspirasi</a>
-        <a class="btn ghost-light" href="#pengumuman">Lihat Informasi</a>
+        <a class="btn" href="#aspirasi">Mulai Berbagi <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
 
@@ -381,14 +434,15 @@ body.has-pagebg .alt{border-color:transparent}
 <!-- ============ AKSES LAYANAN ============ -->
 <section id="layanan" class="alt" data-key="services">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Akses Layanan</p><h2>Apa yang ingin kamu lakukan?</h2></div></div>
+    
     <div class="explore">
-      <a class="ex" href="#aspirasi"><b>Kirim Aspirasi</b><span>Sampaikan kritik, saran, atau ide secara anonim maupun dengan nama.</span><i aria-hidden="true">→</i></a>
-      <a class="ex" data-key="answers" href="#jawaban"><b>Jawaban Aspirasi</b><span>Tanggapan resmi pengurus atas aspirasi mahasiswa.</span><em id="cnt-jawaban"></em><i aria-hidden="true">→</i></a>
-      <a class="ex" data-key="announcements" href="#pengumuman"><b>Pengumuman</b><span>Informasi dan kegiatan terbaru HIMASAKI.</span><em id="cnt-pengumuman"></em><i aria-hidden="true">→</i></a>
-      <a class="ex" data-key="gallery" href="#galeri"><b>Galeri</b><span>Dokumentasi foto dan video kegiatan.</span><em id="cnt-galeri"></em><i aria-hidden="true">→</i></a>
-      <a class="ex" data-key="officers" href="#pengurus"><b>Struktur Pengurus</b><span>Susunan kepengurusan HIMASAKI per periode.</span><i aria-hidden="true">→</i></a>
-      <a class="ex" data-key="about" href="#tentang"><b>Tentang HIMASAKI</b><span>Organisasi, pendiri, developer, dan pengelola.</span><i aria-hidden="true">→</i></a>
+      <a class="ex" href="#aspirasi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><b>Aspirasi</b><span>Kritik &amp; Saran</span></a>
+      <a class="ex" data-key="announcements" href="#pengumuman"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Pengumuman</b><span>Informasi Terbaru</span><em id="cnt-pengumuman"></em></a>
+      <a class="ex" data-key="gallery" href="#galeri"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><b>Galeri</b><span>Dokumentasi</span><em id="cnt-galeri"></em></a>
+      <a class="ex" data-key="officers" href="#pengurus"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c3 .2 5 2.3 5 5.8"/></svg><b>Struktur</b><span>Organisasi</span></a>
+      <a class="ex" data-key="about" href="#tentang"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><b>Tentang</b><span>HIMASAKI</span></a>
+      <a class="ex" href="#aspirasi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/></svg><b>Apresiasi</b><span>Untuk Kita</span></a>
+      <em id="cnt-jawaban" hidden></em>
     </div>
     <figure class="sec-figure" id="supportFig" hidden></figure>
   </div>
@@ -568,6 +622,7 @@ body.has-pagebg .alt{border-color:transparent}
         <div class="foot-brand"><span class="logo" id="footLogo">HK</span><span>SUARA HIMASAKI</span></div>
         <p id="footerOrg" style="color:#fff;font-weight:500">SAINS KIMIA · HIMASAKI</p>
         <p id="footerText" style="margin-top:6px">Himpunan Mahasiswa Sains Kimia</p>
+        <div class="social" id="social"><a id="socIg" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></a><a id="socYt" target="_blank" rel="noopener" aria-label="YouTube" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a id="socMail" aria-label="Email" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a></div>
       </div>
       <div>
         <h4>Navigasi</h4>
@@ -602,7 +657,7 @@ body.has-pagebg .alt{border-color:transparent}
 /* =====================================================
    SUARA HIMASAKI — Frontend publik
    ===================================================== */
-const API = "https://script.google.com/macros/s/AKfycbxazAo9ag76bXOslOki8xoFcWOtoCBeIR9yN1FZiBZ1Rm9skTqbuTM8TXnAzEE4nJ_8WQ/exec";
+const API = "https://script.google.com/macros/s/AKfycbyqbXgcgvaq_g8TxbPESsxJIlksE-GsqPOkS9YJ86415uVVZ8vQz_57auIg4FJ_71XGnw/exec";
 const DEFAULT_CATEGORIES = ["Kritik","Saran","Ide dan Gagasan","Pertanyaan","Apresiasi","Lainnya"];
 const PAGE = {news:4, gallery:8};
 
@@ -714,6 +769,7 @@ function applySettings(s){
   setText("orgName",s.orgName); setText("footerOrg",s.orgName); setText("footerOrg2",s.orgName);
   setText("heroTitle",s.heroTitle); setText("heroText",s.heroText);
   setText("introText",s.introText); setText("footerText",s.footerText);
+  [["socIg",s.instagramUrl&&safeUrl(s.instagramUrl)],["socYt",s.youtubeUrl&&safeUrl(s.youtubeUrl)],["socMail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.contactEmail||"")?"mailto:"+s.contactEmail:""]].forEach(([id,u])=>{const el=$(id); if(!el)return; if(u){el.href=u; el.hidden=false;} else el.hidden=true;});
   $("aboutText").textContent = s.aboutText || "";
   const logoUrl = safeUrl(s.logoUrl);
   ["logo","footLogo"].forEach(id=>{
