@@ -387,6 +387,15 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
 #footDev{color:#fff;font-size:13px;text-decoration:underline}
 @media(max-width:900px){.pv-grid{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.dev-card{flex-direction:column;text-align:center;padding:28px}}
 @media(max-width:620px){.wrap{width:calc(100% - 32px)}.pv-th{width:90px}}
+
+/* ---- HP: tampilkan 3 kartu menu, sisanya lewat tombol ---- */
+.ex-more{display:none}
+@media(max-width:620px){
+  .explore{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ex{padding:14px 4px 12px}.ex svg{width:26px;height:26px}.ex b{font-size:13px}.ex span{font-size:11.5px}
+  .explore:not(.open) .ex:nth-child(n+4){display:none}
+  .ex-more{display:flex;margin:12px auto 0;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:600;font-size:13.5px;box-shadow:var(--shadow);align-items:center;gap:6px}
+}
 </style>
 </head>
 
@@ -480,6 +489,7 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
       <a class="ex" id="cardDev" href="#pengembang"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b>Pengembang</b><span>Pembuat Website</span></a>
       <em id="cnt-jawaban" hidden></em>
     </div>
+    <button class="ex-more" id="exMore" type="button" aria-expanded="false">Menu lainnya <span aria-hidden="true">&#9662;</span></button>
     <figure class="sec-figure" id="supportFig" hidden></figure>
   </div>
 </section>
@@ -1180,6 +1190,11 @@ function route(noScroll){
   if(!noScroll) scrollTo({top:0,behavior:"instant"});
 }
 addEventListener("hashchange",()=>route());
+$("exMore").addEventListener("click",()=>{
+  const ex=document.querySelector(".explore"), open=ex.classList.toggle("open");
+  $("exMore").setAttribute("aria-expanded",open);
+  $("exMore").innerHTML = open ? 'Tutup <span aria-hidden="true">&#9652;</span>' : 'Menu lainnya <span aria-hidden="true">&#9662;</span>';
+});
 route(true);
 
 /* ---------- muat data ---------- */
