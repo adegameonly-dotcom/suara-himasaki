@@ -405,6 +405,59 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
   .hero .wrap{padding-block:32px 84px}
   .hero.has-bg .wrap>div:first-child{padding:18px}
 }
+
+/* ============ THEME v4 — artikel, anggota, bagikan, kartu geser ============ */
+.explore-wrap{position:relative}
+.explore{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 6*14px)/7);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 14px;-webkit-overflow-scrolling:touch}
+.explore::-webkit-scrollbar{display:none}
+.ex{scroll-snap-align:start}
+.ex-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.ex-arrow[hidden]{display:none}
+.ex-arrow.prev{left:-16px}.ex-arrow.next{right:-16px}
+@media(min-width:861px){.menu a{padding:10px 8px;font-size:13.5px}}
+@media(min-width:861px) and (max-width:1180px){.menu a{padding:8px 5px;font-size:12.5px}.brand-name{font-size:15px}}
+@media(max-width:1000px){.explore{grid-template-columns:none;grid-auto-columns:calc((100% - 3*14px)/4)}}
+@media(max-width:620px){
+  .explore{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);overflow:visible;gap:8px;padding:0}
+  .ex-arrow{display:none}
+}
+.pv-grid+.pv-grid{margin-top:24px}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.art-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);color:var(--ink);transition:transform .15s}
+.art-card:hover{text-decoration:none;transform:translateY(-3px)}
+.art-cover{aspect-ratio:16/9;background:var(--soft);display:block;overflow:hidden}
+.art-cover img{width:100%;height:100%;object-fit:cover}
+.art-body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;align-items:flex-start}
+.art-body b{font:700 18px/1.35 var(--serif);color:var(--navy)}
+.art-body em{font-style:normal;color:var(--muted);font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.art-body small{color:var(--muted)}
+.art-detail{max-width:820px;margin:0 auto}
+.art-detail h2{font-size:clamp(28px,4vw,40px);margin:10px 0 18px}
+.art-hero{border-radius:16px;overflow:hidden;margin:0 0 24px}
+.art-text p{font-size:17.5px;line-height:1.8;margin:0 0 1.1em}
+.back-link{display:inline-block;margin-bottom:16px;font-weight:600;color:var(--blue)}
+.share-row{margin-top:18px}
+.share-box{display:flex;gap:8px}
+.share-box input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.share-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.answer .ask{margin:0;color:var(--muted);font-style:italic;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ask-full{background:var(--off);border-left:3px solid var(--line);padding:10px 14px;border-radius:0 10px 10px 0;font-style:italic;margin:0 0 14px}
+.mem-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.mem-bar input{flex:1;min-width:220px;max-width:360px;padding:11px 18px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.mem-h{font:700 22px var(--serif);color:var(--navy);margin:26px 0 14px;display:flex;align-items:baseline;gap:10px}
+.mem-h small{font:400 14px var(--font);color:var(--muted)}
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.mem-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.mem-photo{position:relative;display:block;aspect-ratio:1/1;background:var(--soft);overflow:hidden}
+.mem-photo img{width:100%;height:100%;object-fit:cover}
+.mem-ini{position:absolute;inset:0;display:grid;place-items:center;font:700 44px var(--serif);color:var(--blue);opacity:.55}
+.mem-title{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-top-right-radius:10px;max-width:92%}
+.mem-card figcaption{padding:12px 12px 16px;text-align:center}
+.mem-card b{display:block;font:600 15px/1.3 var(--font);color:var(--navy)}
+.mem-card small{display:block;margin-top:4px;color:var(--muted);font-style:italic;font-size:13px}
+@media(max-width:620px){.mem-grid{grid-template-columns:repeat(2,1fr);gap:12px}.art-grid{grid-template-columns:1fr}}
+
+@media(max-width:900px){.hero-visual{aspect-ratio:auto!important;min-height:0}}
 </style>
 </head>
 
@@ -429,7 +482,9 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
       <a href="#aspirasi" data-sec="aspirasi">Aspirasi</a>
       <a href="#jawaban" data-sec="jawaban" data-key="answers">Jawaban</a>
       <a href="#pengumuman" data-sec="pengumuman" data-key="announcements">Pengumuman</a>
+      <a href="#artikel" data-sec="artikel" data-key="articles">Artikel</a>
       <a href="#galeri" data-sec="galeri" data-key="gallery">Galeri</a>
+      <a href="#anggota" data-sec="anggota" data-key="members">Anggota</a>
       <a href="#pengurus" data-sec="pengurus" data-key="officers">Struktur</a>
       <a href="#tentang" data-sec="tentang" data-key="about">Tentang</a>
       <a href="#pengembang" data-sec="pengembang" id="navDev">Pengembang</a>
@@ -488,16 +543,20 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
 <section id="layanan" class="alt" data-key="services">
   <div class="wrap">
     
+    <div class="explore-wrap"><button class="ex-arrow prev" id="exPrev" type="button" aria-label="Menu sebelumnya" hidden>&lsaquo;</button>
     <div class="explore">
       <a class="ex" href="#aspirasi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><b>Aspirasi</b><span>Kritik &amp; Saran</span></a>
       <a class="ex" data-key="announcements" href="#pengumuman"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Pengumuman</b><span>Informasi Terbaru</span><em id="cnt-pengumuman"></em></a>
+      <a class="ex" data-key="articles" href="#artikel"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><b>Artikel</b><span>Tulisan &amp; Berita</span></a>
       <a class="ex" data-key="gallery" href="#galeri"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><b>Galeri</b><span>Dokumentasi</span><em id="cnt-galeri"></em></a>
+      <a class="ex" data-key="answers" href="#jawaban"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/></svg><b>Jawaban</b><span>Tanggapan Pengurus</span><em id="cnt-jawaban"></em></a>
       <a class="ex" data-key="officers" href="#pengurus"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c3 .2 5 2.3 5 5.8"/></svg><b>Struktur</b><span>Organisasi</span></a>
+      <a class="ex" data-key="members" href="#anggota"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 2-3 3-3s2.5 1 3 3M14 10h4M14 14h4"/></svg><b>Anggota</b><span>Per Angkatan</span></a>
       <a class="ex" data-key="about" href="#tentang"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><b>Tentang</b><span>HIMASAKI</span></a>
       <a class="ex" href="#apresiasi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/></svg><b>Apresiasi</b><span>Untuk Kita</span></a>
       <a class="ex" id="cardDev" href="#pengembang"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b>Pengembang</b><span>Pembuat Website</span></a>
-      <em id="cnt-jawaban" hidden></em>
     </div>
+    <button class="ex-arrow next" id="exNext" type="button" aria-label="Menu berikutnya" hidden>&rsaquo;</button></div>
     <button class="ex-more" id="exMore" type="button" aria-expanded="false">Menu lainnya <span aria-hidden="true">&#9662;</span></button>
     <figure class="sec-figure" id="supportFig" hidden></figure>
   </div>
@@ -508,6 +567,10 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
   <div class="wrap pv-grid">
     <div class="pv-box"><div class="pv-head"><h3>Pengumuman Terbaru</h3><a href="#pengumuman">Lihat Semua &rarr;</a></div><div id="pvNews"></div></div>
     <div class="pv-box"><div class="pv-head"><h3>Galeri Kegiatan</h3><a href="#galeri">Lihat Semua &rarr;</a></div><div class="pv-gal" id="pvGal"></div></div>
+  </div>
+  <div class="wrap pv-grid">
+    <div class="pv-box"><div class="pv-head"><h3>Artikel Terbaru</h3><a href="#artikel">Lihat Semua &rarr;</a></div><div id="pvArt"></div></div>
+    <div class="pv-box"><div class="pv-head"><h3>Jawaban Terbaru</h3><a href="#jawaban">Lihat Semua &rarr;</a></div><div id="pvAns"></div></div>
   </div>
 </section>
 
@@ -621,6 +684,18 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
   </div>
 </section>
 
+<!-- ============ ARTIKEL ============ -->
+<section class="alt" id="artikel" data-key="articles">
+  <div class="wrap">
+    <div id="artList">
+      <div class="sec-head"><div><p class="eyebrow">Artikel</p><h2>Tulisan dari HIMASAKI</h2></div></div>
+      <div class="art-grid" id="articles"><div class="empty" style="grid-column:1/-1">Memuat artikel…</div></div>
+      <div class="center" id="artMoreWrap" hidden><button class="btn secondary" id="artMore" type="button">Tampilkan lebih banyak</button></div>
+    </div>
+    <article class="art-detail" id="artDetail" hidden></article>
+  </div>
+</section>
+
 <!-- ============ GALERI ============ -->
 <section id="galeri" data-key="gallery">
   <div class="wrap">
@@ -639,6 +714,16 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
 </section>
 
 <!-- ============ PENGURUS ============ -->
+<!-- ============ ANGGOTA ============ -->
+<section id="anggota" data-key="members">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Anggota</p><h2>Keluarga besar HIMASAKI</h2></div></div>
+    <div class="mem-bar"><input type="search" id="memQ" placeholder="Cari nama anggota" aria-label="Cari nama anggota"><div class="filters" id="memTabs" role="group" aria-label="Filter angkatan"></div></div>
+    <div id="memList"><div class="empty">Memuat anggota…</div></div>
+    <div class="center" id="memMoreWrap" hidden><button class="btn secondary" id="memMore" type="button">Tampilkan lebih banyak</button></div>
+  </div>
+</section>
+
 <section class="alt" id="pengurus" data-key="officers">
   <div class="wrap">
     <div class="sec-head">
@@ -727,9 +812,9 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
 /* =====================================================
    SUARA HIMASAKI — Frontend publik
    ===================================================== */
-const API = "https://script.google.com/macros/s/AKfycbyqbXgcgvaq_g8TxbPESsxJIlksE-GsqPOkS9YJ86415uVVZ8vQz_57auIg4FJ_71XGnw/exec";
+const API = "https://script.google.com/macros/s/AKfycbxNMbRl4gjEjV8UNUZ-P8FH2kC6kwwY8OAzOxuR1joOKhINzx-uWk8JfLdIM7DYeeg7sA/exec";
 const DEFAULT_CATEGORIES = ["Kritik","Saran","Ide dan Gagasan","Pertanyaan","Apresiasi","Lainnya"];
-const PAGE = {news:4, gallery:8};
+const PAGE = {news:4, gallery:8, articles:6, members:24};
 
 const $ = id => document.getElementById(id);
 const HERO_FLOW = document.getElementById("heroVisual").innerHTML;
@@ -922,8 +1007,8 @@ function applyImages(img){
 }
 
 /* ---------- konfigurasi tampilan section (diatur dari admin) ---------- */
-const KEY_ID = {intro:"pengantar",services:"layanan",stats:"statistik",answers:"jawaban",announcements:"pengumuman",gallery:"galeri",officers:"pengurus",about:"tentang"};
-const LIMIT = {answers:9, announcements:4, gallery:8};
+const KEY_ID = {intro:"pengantar",services:"layanan",stats:"statistik",answers:"jawaban",announcements:"pengumuman",gallery:"galeri",officers:"pengurus",about:"tentang",articles:"artikel",members:"anggota"};
+const LIMIT = {answers:9, announcements:4, gallery:8, articles:6};
 function applyDisplay(cfg){
   if(!cfg || !Array.isArray(cfg.sections)) return;
   const off=new Set(), order={};
@@ -942,7 +1027,7 @@ function applyDisplay(cfg){
     }
   });
   // formulir aspirasi selalu tampil, tepat sebelum section konten pertama
-  const firstContent=["answers","announcements","gallery","officers","about"].map(k=>order[k]).filter(Boolean).sort((a,b)=>a-b)[0];
+  const firstContent=["answers","announcements","articles","gallery","members","officers","about"].map(k=>order[k]).filter(Boolean).sort((a,b)=>a-b)[0];
   const form=$("aspirasi"); form.style.order = firstContent ? firstContent-5 : 900;
   // latar selang-seling mengikuti urutan yang tampil
   const visible=[...document.querySelectorAll("main > section:not(.hero)")]
@@ -1029,6 +1114,7 @@ function renderAnswers(list){
     <article class="card answer" ${i>=LIMIT.answers?'data-extra hidden':''}>
       <div class="meta"><span class="chip">${esc(a.category)}</span><time>${esc(fmtDate(a.date))}</time></div>
       <h3>${esc(a.title)}</h3>
+      ${a.message?`<p class="ask">&ldquo;${esc(a.message)}&rdquo;</p>`:""}
       <p class="reply">${esc(a.answer)}</p>
       <button class="more" type="button" data-ans="${i}">Baca selengkapnya</button>
     </article>`).join("");
@@ -1056,11 +1142,15 @@ $("ansAll").addEventListener("click",e=>{
   e.target.textContent = open ? "Tampilkan ringkas" : "Lihat semua jawaban";
   $("ansBar").hidden = open; track.scrollLeft = 0; syncCarousel();
 });
+function openAnswer(a){
+  openDlg(`<div class="dlg-meta"><span class="chip">${esc(a.category)}</span><time>${esc(fmtDate(a.date))}</time></div>
+    <h3 id="dlgTitle">${esc(a.title)}</h3>
+    ${a.message?`<p class="ask-full"><small>Aspirasi</small><br>&ldquo;${esc(a.message)}&rdquo;</p>`:""}
+    <p class="text"><b>Jawaban pengurus</b><br>${esc(a.answer)}</p>${shareBtn("jawaban",a.id,a.title)}`);
+}
 track.addEventListener("click",e=>{
   const b = e.target.closest("[data-ans]"); if(!b) return;
-  const a = state.answers[+b.dataset.ans];
-  openDlg(`<div class="dlg-meta"><span class="chip">${esc(a.category)}</span><time>${esc(fmtDate(a.date))}</time></div>
-    <h3 id="dlgTitle">${esc(a.title)}</h3><p class="text">${esc(a.answer)}</p>`);
+  openAnswer(state.answers[+b.dataset.ans]);
 });
 
 /* ---------- pengumuman ---------- */
@@ -1076,11 +1166,13 @@ function renderNews(){
     </button>`).join("");
   $("newsMoreWrap").hidden = state.newsShown>=all.length;
 }
+function openNews(n){
+  openDlg(`<div class="dlg-meta"><span class="chip">${esc(n.category||"Umum")}</span><time>${esc(fmtDate(n.date))}</time></div>
+    <h3 id="dlgTitle">${esc(n.title)}</h3>${mediaHtml(n)}<p class="text">${esc(n.description||"")}</p>${shareBtn("pengumuman",n.id,n.title)}`);
+}
 $("news").addEventListener("click",e=>{
   const b=e.target.closest("[data-news]"); if(!b) return;
-  const n=state.news[+b.dataset.news];
-  openDlg(`<div class="dlg-meta"><span class="chip">${esc(n.category||"Umum")}</span><time>${esc(fmtDate(n.date))}</time></div>
-    <h3 id="dlgTitle">${esc(n.title)}</h3>${mediaHtml(n)}<p class="text">${esc(n.description||"")}</p>`);
+  openNews(state.news[+b.dataset.news]);
 });
 $("newsMore").addEventListener("click",()=>{ state.newsShown+=PAGE.news; renderNews(); });
 
@@ -1114,7 +1206,7 @@ function openLightbox(i){
   state.lightIdx=i;
   openDlg(`<div class="dlg-meta"><span class="chip">${esc(g.category||"Dokumentasi")}</span><time>${esc(fmtDate(g.date))}</time></div>
     <h3 id="dlgTitle">${esc(g.title)}</h3>${mediaHtml(g)}
-    ${g.description?`<p class="text">${esc(g.description)}</p>`:""}
+    ${g.description?`<p class="text">${esc(g.description)}</p>`:""}${shareBtn("galeri",g.id,g.title)}
     <div class="lightbox-nav">
       <button class="icon-btn" type="button" id="lbPrev" aria-label="Sebelumnya" ${i===0?"disabled":""}>‹</button>
       <span style="font-size:13px;color:var(--muted)">${i+1} / ${list.length}</span>
@@ -1185,17 +1277,127 @@ function renderPreview(){
     : '<div class="empty" style="grid-column:1/-1">Belum ada dokumentasi.</div>';
 }
 
+/* ---------- bagikan ---------- */
+const BASE_TITLE=document.title;
+const shareBtn=(kind,id,title)=>`<div class="share-row"><button class="btn secondary" type="button" data-share="${esc(kind+"/"+id)}" data-title="${esc(title)}">&#8599; Bagikan</button></div>`;
+function openShare(title,url){
+  const t=encodeURIComponent(title+" — SUARA HIMASAKI"), u=encodeURIComponent(url);
+  openDlg(`<h3 id="dlgTitle">Bagikan</h3><p class="text">${esc(title)}</p>
+    <div class="share-box"><input id="shareInp" readonly value="${esc(url)}" aria-label="Tautan"><button class="btn" id="shareCopy" type="button">Salin</button></div>
+    <div class="share-links"><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=${t}%20${u}">WhatsApp</a>
+    <a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${t}&url=${u}">X</a>
+    <a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a></div>`);
+  $("shareCopy").onclick=async()=>{
+    try{ await navigator.clipboard.writeText(url); }catch(_){ $("shareInp").select(); document.execCommand("copy"); }
+    $("shareCopy").textContent="Tersalin";
+  };
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-share]"); if(!b) return;
+  const url=location.href.split("#")[0]+"#"+b.dataset.share, title=b.dataset.title||document.title;
+  if(navigator.share){ try{ await navigator.share({title,text:title,url}); return; }catch(err){ if(err&&err.name==="AbortError") return; } }
+  openShare(title,url);
+});
+dlg.addEventListener("close",()=>{
+  const h=location.hash.slice(1);
+  if(h.indexOf("/")>0 && h.indexOf("artikel/")!==0) history.replaceState(null,"",location.pathname+location.search+"#"+h.split("/")[0]);
+});
+
+/* ---------- artikel ---------- */
+const X={articles:[],artShown:PAGE.articles,artCache:{},members:[],memQ:"",memCohort:"Semua",memShown:PAGE.members};
+const artCover=a=>a.mediaType==="image"&&safeUrl(a.thumbUrl||a.url)?imgTag(a.thumbUrl,a.url,a.title):ph("Artikel");
+function renderArticles(){
+  const all=X.articles, box=$("articles");
+  if(!all.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">Belum ada artikel.</div>'; $("artMoreWrap").hidden=true; return; }
+  box.innerHTML=all.slice(0,X.artShown).map(a=>`<a class="art-card" href="#artikel/${esc(a.id)}">
+    <span class="art-cover">${artCover(a)}</span>
+    <span class="art-body"><span class="chip">${esc(a.category||"Umum")}</span><b>${esc(a.title)}</b>${a.description?`<em>${esc(a.description)}</em>`:""}
+    <small>${esc(fmtDate(a.date))}${a.author?" · "+esc(a.author):""}</small></span></a>`).join("");
+  $("artMoreWrap").hidden = X.artShown>=all.length;
+}
+$("artMore").addEventListener("click",()=>{ X.artShown+=PAGE.articles; renderArticles(); });
+const paras=t=>String(t||"").split(/\n{2,}/).filter(p=>p.trim()).map(p=>`<p>${esc(p.trim()).replace(/\n/g,"<br>")}</p>`).join("");
+async function showArticle(id){
+  const box=$("artDetail"); $("artList").hidden=!!id; box.hidden=!id;
+  if(!id) return;
+  box.innerHTML='<div class="empty">Memuat artikel…</div>';
+  let a=X.artCache[id];
+  if(!a){
+    try{ a=await request({action:"article",id}); X.artCache[id]=a; }
+    catch(err){ box.innerHTML=`<a class="back-link" href="#artikel">&larr; Semua artikel</a><div class="empty">${esc(err.message)}</div>`; return; }
+  }
+  box.innerHTML=`<a class="back-link" href="#artikel">&larr; Semua artikel</a>
+    <div class="dlg-meta"><span class="chip">${esc(a.category||"Umum")}</span><time>${esc(fmtDate(a.date))}</time>${a.author?`<span>${esc(a.author)}</span>`:""}</div>
+    <h2>${esc(a.title)}</h2>
+    ${a.mediaType==="image"&&safeUrl(a.url)?`<div class="art-hero">${imgTag(a.url,a.thumbUrl,a.title)}</div>`:""}
+    <div class="art-text">${paras(a.body)}</div>${shareBtn("artikel",a.id,a.title)}`;
+  document.title=a.title+" — SUARA HIMASAKI";
+}
+
+/* ---------- anggota ---------- */
+const memberCard=m=>`<figure class="mem-card"><span class="mem-photo">${safeUrl(m.thumbUrl||m.photo)?imgTag(m.thumbUrl,m.photo,m.name):`<span class="mem-ini">${esc(initials(m.name))}</span>`}${m.title?`<span class="mem-title">${esc(m.title)}</span>`:""}</span>
+  <figcaption><b>${esc(m.name)}</b>${m.motto?`<small>&ldquo;${esc(m.motto)}&rdquo;</small>`:""}</figcaption></figure>`;
+function renderMembers(){
+  const all=X.members, co=m=>m.cohort||"Lainnya";
+  const cohorts=[...new Set(all.map(co))];
+  $("memTabs").hidden=cohorts.length<2;
+  $("memTabs").innerHTML=["Semua",...cohorts].map(c=>`<button class="filter" type="button" aria-pressed="${c===X.memCohort}" data-co="${esc(c)}">${c==="Semua"?"Semua angkatan":c==="Lainnya"?"Lainnya":"Angkatan "+esc(c)}</button>`).join("");
+  const q=X.memQ.trim().toLowerCase();
+  const list=all.filter(m=>(X.memCohort==="Semua"||co(m)===X.memCohort)&&(!q||(m.name+" "+(m.title||"")).toLowerCase().includes(q)));
+  const box=$("memList");
+  if(!list.length){ box.innerHTML='<div class="empty">'+(all.length?"Tidak ada anggota yang cocok.":"Belum ada data anggota.")+'</div>'; $("memMoreWrap").hidden=true; return; }
+  const groups=new Map();
+  list.slice(0,X.memShown).forEach(m=>{ const c=co(m); if(!groups.has(c)) groups.set(c,[]); groups.get(c).push(m); });
+  box.innerHTML=[...groups].map(([c,items])=>`<h3 class="mem-h">${c==="Lainnya"?"Lainnya":"Angkatan "+esc(c)} <small>${list.filter(m=>co(m)===c).length} anggota</small></h3>
+    <div class="mem-grid">${items.map(memberCard).join("")}</div>`).join("");
+  $("memMoreWrap").hidden = X.memShown>=list.length;
+}
+$("memQ").addEventListener("input",e=>{ X.memQ=e.target.value; X.memShown=PAGE.members; renderMembers(); });
+$("memTabs").addEventListener("click",e=>{ const b=e.target.closest("[data-co]"); if(!b) return; X.memCohort=b.dataset.co; X.memShown=PAGE.members; renderMembers(); });
+$("memMore").addEventListener("click",()=>{ X.memShown+=PAGE.members; renderMembers(); });
+
+/* ---------- ringkasan beranda: artikel & jawaban ---------- */
+function renderPreview2(){
+  $("pvArt").innerHTML = X.articles.slice(0,2).map(a=>`<a class="pv-item" href="#artikel/${esc(a.id)}">
+    ${a.mediaType==="image"&&safeUrl(a.thumbUrl||a.url)?`<span class="pv-th">${imgTag(a.thumbUrl,a.url,"")}</span>`:""}
+    <span><small>${esc(fmtDate(a.date))}</small><b>${esc(a.title)}</b>${a.description?`<em>${esc(a.description)}</em>`:""}</span></a>`).join("")
+    || '<div class="empty" style="margin:18px">Belum ada artikel.</div>';
+  $("pvAns").innerHTML = state.answers.slice(0,2).map(a=>`<a class="pv-item" href="#jawaban/${esc(a.id)}">
+    <span><small>${esc(a.category)} · ${esc(fmtDate(a.date))}</small><b>${esc(a.title)}</b><em>${esc(a.answer)}</em></span></a>`).join("")
+    || '<div class="empty" style="margin:18px">Belum ada jawaban.</div>';
+}
+
+/* ---------- buka item dari tautan (#jenis/ID) ---------- */
+function openItem(k,id){
+  if(k==="pengumuman"){ const n=state.news.find(x=>x.id===id); if(n) openNews(n); }
+  else if(k==="jawaban"){ const a=state.answers.find(x=>x.id===id); if(a) openAnswer(a); }
+  else if(k==="galeri"){ state.galFilter="Semua"; renderGallery(); const i=state.lightbox.findIndex(x=>x.id===id); if(i>=0) openLightbox(i); }
+}
+
+/* ---------- kartu menu: geser ---------- */
+const exs=document.querySelector(".explore"), exP=$("exPrev"), exN=$("exNext");
+function syncEx(){
+  const can = exs.scrollWidth>exs.clientWidth+4 && matchMedia("(min-width:621px)").matches;
+  exP.hidden = !can || exs.scrollLeft<=4;
+  exN.hidden = !can || exs.scrollLeft+exs.clientWidth>=exs.scrollWidth-4;
+}
+exN.onclick=()=>exs.scrollBy({left:exs.clientWidth*.8,behavior:"smooth"});
+exP.onclick=()=>exs.scrollBy({left:-exs.clientWidth*.8,behavior:"smooth"});
+exs.addEventListener("scroll",syncEx,{passive:true}); addEventListener("resize",syncEx); setTimeout(syncEx,400);
+
 /* ---------- tampilan per halaman (beranda ringkas) ---------- */
 const VIEWS={home:["top","layanan","ringkasan"],aspirasi:["aspirasi"],apresiasi:["aspirasi"],jawaban:["jawaban"],
-  pengumuman:["pengumuman"],galeri:["galeri"],pengurus:["pengurus"],tentang:["pengantar","statistik","tentang"],pengembang:["pengembang"]};
+  pengumuman:["pengumuman"],artikel:["artikel"],galeri:["galeri"],anggota:["anggota"],pengurus:["pengurus"],tentang:["pengantar","statistik","tentang"],pengembang:["pengembang"]};
 const ALL_VIEW_IDS=[...new Set(Object.values(VIEWS).flat())];
 function route(noScroll){
-  let k=(location.hash||"#top").slice(1); if(!VIEWS[k]) k="home";
+  const parts=(location.hash||"#top").slice(1).split("/"); let k=parts[0]; const iid=decodeURIComponent(parts[1]||""); if(!VIEWS[k]) k="home";
   ALL_VIEW_IDS.forEach(id=>{ const el=$(id); if(el) el.classList.toggle("vh",!VIEWS[k].includes(id)); });
   $("backbar").hidden = k==="home";
   if(k==="apresiasi"){ const sel=$("category"); if(!sel.value && [...sel.options].some(o=>o.value==="Apresiasi")) sel.value="Apresiasi"; }
   const cur = k==="home" ? "top" : k==="apresiasi" ? "aspirasi" : k;
   navLinks.forEach(a=>{ const on=a.dataset.sec===cur; a.classList.toggle("active",on); on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"); });
+  if(k==="artikel") showArticle(iid); else document.title=BASE_TITLE;
+  if(iid && k!=="artikel") openItem(k,iid);
   if(!noScroll) scrollTo({top:0,behavior:"instant"});
 }
 addEventListener("hashchange",()=>route());
@@ -1237,11 +1439,14 @@ async function load(){
   state.gallery = (data.gallery||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   state.officers = data.officers||[];
   state.periods = data.periods||[];
+  X.articles = (data.articles||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  X.members = data.members||[];
+  PAGE.articles = LIMIT.articles; X.artShown = PAGE.articles;
   if(data.activePeriod) state.period = data.activePeriod.id;
 
   applyHeroVisual(state.gallery);
   renderAnswers(data.answers);
-  renderNews(); renderGallery(); renderOfficers(); renderProfiles(data.people); renderDeveloper(data.people); renderPreview(); route(true);
+  renderNews(); renderGallery(); renderArticles(); renderMembers(); renderOfficers(); renderProfiles(data.people); renderDeveloper(data.people); renderPreview(); renderPreview2(); route(true);
   const cnt=(id,n,word)=>{ const el=$(id); if(el) el.textContent = n ? n+" "+word : ""; };
   cnt("cnt-jawaban",state.answers.length,"jawaban"); cnt("cnt-pengumuman",state.news.length,"pengumuman"); cnt("cnt-galeri",state.gallery.length,"dokumentasi");
 }
