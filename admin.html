@@ -922,8 +922,13 @@ document.addEventListener("submit",async e=>{
 
 /* ---------- anggota ---------- */
 S.memShown=30;
+const sortMem=l=>l.slice().sort((a,b)=>{
+  const ca=a.cohort||"", cb=b.cohort||"";
+  if(ca!==cb){ if(!ca) return 1; if(!cb) return -1; return cb.localeCompare(ca,"id",{numeric:true}); }
+  return String(a.name||"").localeCompare(String(b.name||""),"id",{sensitivity:"base"});
+});
 function renderMembers(){
-  const all=S.data.members||[], co=m=>m.cohort||"Tanpa angkatan";
+  const all=sortMem(S.data.members||[]), co=m=>m.cohort||"Tanpa angkatan";
   const sel=$("memCohort"), cur=sel.value||"all";
   const cohorts=[...new Set(all.map(co))];
   sel.innerHTML='<option value="all">Semua angkatan</option>'+cohorts.map(c=>`<option ${c===cur?"selected":""}>${esc(c)}</option>`).join("");

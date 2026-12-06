@@ -1335,6 +1335,11 @@ async function showArticle(id){
 }
 
 /* ---------- anggota ---------- */
+const sortMem=l=>l.slice().sort((a,b)=>{
+  const ca=a.cohort||"", cb=b.cohort||"";
+  if(ca!==cb){ if(!ca) return 1; if(!cb) return -1; return cb.localeCompare(ca,"id",{numeric:true}); }
+  return String(a.name||"").localeCompare(String(b.name||""),"id",{sensitivity:"base"});
+});
 const memberCard=m=>`<figure class="mem-card"><span class="mem-photo">${safeUrl(m.thumbUrl||m.photo)?imgTag(m.thumbUrl,m.photo,m.name):`<span class="mem-ini">${esc(initials(m.name))}</span>`}${m.title?`<span class="mem-title">${esc(m.title)}</span>`:""}</span>
   <figcaption><b>${esc(m.name)}</b>${m.motto?`<small>&ldquo;${esc(m.motto)}&rdquo;</small>`:""}</figcaption></figure>`;
 function renderMembers(){
@@ -1440,7 +1445,7 @@ async function load(){
   state.officers = data.officers||[];
   state.periods = data.periods||[];
   X.articles = (data.articles||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  X.members = data.members||[];
+  X.members = sortMem(data.members||[]);
   PAGE.articles = LIMIT.articles; X.artShown = PAGE.articles;
   if(data.activePeriod) state.period = data.activePeriod.id;
 
