@@ -217,6 +217,20 @@ h1,h2,h3{font-weight:700;letter-spacing:-.015em}
 .btn{border-radius:999px}
 @media(min-width:1500px){.content{padding:36px 56px 56px}}
 @media(max-width:860px){.content{padding:20px 16px 40px}.topbar{padding:0 16px}}
+
+/* ---- editor foto ---- */
+#cropDlg{border:0;border-radius:16px;padding:20px;width:min(94vw,500px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#cropDlg::backdrop{background:rgba(11,42,91,.55)}
+.crop-stage{position:relative;margin:12px auto;overflow:hidden;border-radius:10px;background:#111;touch-action:none;cursor:grab;user-select:none}
+.crop-stage canvas{display:block}
+.crop-grid{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.5) 0,rgba(255,255,255,.5) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.5) 0,rgba(255,255,255,.5) calc(66.66% + .5px),transparent 0),
+  linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.5) 0,rgba(255,255,255,.5) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.5) 0,rgba(255,255,255,.5) calc(66.66% + .5px),transparent 0)}
+.crop-zoom{display:flex;align-items:center;gap:10px;max-width:420px;margin:0 auto}
+.crop-zoom input{flex:1}
+.crop-prev{display:flex;justify-content:center;margin:14px 0 4px;text-align:center}
+.crop-prev canvas{border:1px solid var(--line);background:#fff;vertical-align:bottom}
+.crop-prev canvas.round{border-radius:50%}
 </style>
 </head>
 
@@ -1175,6 +1189,91 @@ async function uploadPhotoFull(file,permission){
   return r;
 }
 async function uploadPhoto(file,permission){ return (await uploadPhotoFull(file,permission)).url; }
+
+/* ---------- editor foto: geser & cubit + pratinjau ---------- */
+const cropDlg=document.createElement("dialog"); cropDlg.id="cropDlg"; document.body.appendChild(cropDlg);
+function cropAspectFor(el){
+  if(el.id==="cFile"){ const t=document.getElementById("contentForm")?.dataset.type; return t==="gallery"?0:16/9; }
+  if(el.id==="oPhoto"||el.id==="mPhoto"||/^(founder|developer)PhotoFile$/.test(el.id)||el.classList.contains("m-file")) return 1;
+  return 0;
+}
+async function openCropper(file,aspect){
+  let bmp=null;
+  try{ bmp=await createImageBitmap(file,{imageOrientation:"from-image"}); }
+  catch(_){
+    bmp=await new Promise(ok=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>ok(null); im.src=URL.createObjectURL(file); });
+  }
+  if(!bmp) return "original";
+  const iw=bmp.width||bmp.naturalWidth, ih=bmp.height||bmp.naturalHeight;
+  const W=Math.min(420,Math.floor(innerWidth*0.8)), H=Math.round(W/aspect);
+  const OW=aspect>=1.5?1280:800, OH=Math.round(OW/aspect);
+  let z=1, tx=0, ty=0;
+  const sc=()=>Math.max(W/iw,H/ih)*z;
+  const clamp=()=>{ const s=sc(); tx=Math.min(0,Math.max(W-iw*s,tx)); ty=Math.min(0,Math.max(H-ih*s,ty)); };
+  tx=(W-iw*sc())/2; ty=(H-ih*sc())/2;
+  const sq=aspect===1;
+  cropDlg.innerHTML=`<h3 style="font-size:19px">Sesuaikan foto</h3>
+    <p class="small muted">Geser foto untuk memindahkan. Cubit dua jari, scroll, atau pakai slider untuk memperbesar.</p>
+    <div class="crop-stage" id="cropStage" style="width:${W}px;height:${H}px"><canvas id="cropMain" width="${W}" height="${H}"></canvas><div class="crop-grid"></div></div>
+    <div class="crop-zoom"><span aria-hidden="true">−</span><input type="range" id="cropZ" min="1" max="5" step="0.01" value="1" aria-label="Perbesar"><span aria-hidden="true">+</span></div>
+    <div class="crop-prev"><div><small class="muted">Pratinjau</small><br>${sq
+      ? '<canvas id="cropP1" class="round" width="72" height="72"></canvas> <canvas id="cropP2" width="120" height="120"></canvas>'
+      : '<canvas id="cropP1" width="192" height="108"></canvas>'}</div></div>
+    <div class="dlg-foot"><button class="btn secondary" type="button" id="cropOrig">Pakai foto asli</button>
+      <span style="display:flex;gap:10px"><button class="btn secondary" type="button" id="cropCancel">Batal</button><button class="btn" type="button" id="cropOk">Terapkan</button></span></div>`;
+  const main=$("cropMain").getContext("2d"), stage=$("cropStage"), slider=$("cropZ");
+  const draw=(ctx,cw,ch)=>{ const k=cw/W; ctx.clearRect(0,0,cw,ch); ctx.imageSmoothingQuality="high"; ctx.drawImage(bmp,tx*k,ty*k,iw*sc()*k,ih*sc()*k); };
+  const previews=()=>["cropP1","cropP2"].forEach(id=>{ const c=$(id); if(c) draw(c.getContext("2d"),c.width,c.height); });
+  const redraw=()=>{ clamp(); draw(main,W,H); previews(); slider.value=z; };
+  const zoomAt=(nz,cx,cy)=>{ const ix=(cx-tx)/sc(), iy=(cy-ty)/sc(); z=Math.min(5,Math.max(1,nz)); tx=cx-ix*sc(); ty=cy-iy*sc(); };
+  const pts=new Map();
+  stage.addEventListener("pointerdown",e=>{ stage.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); stage.style.cursor="grabbing"; });
+  stage.addEventListener("pointermove",e=>{
+    const prev=pts.get(e.pointerId); if(!prev) return;
+    const cur={x:e.clientX,y:e.clientY};
+    if(pts.size===1){ tx+=cur.x-prev.x; ty+=cur.y-prev.y; }
+    else if(pts.size===2){
+      const other=[...pts.entries()].find(([id])=>id!==e.pointerId)[1], r=stage.getBoundingClientRect();
+      const d0=Math.hypot(prev.x-other.x,prev.y-other.y)||1, d1=Math.hypot(cur.x-other.x,cur.y-other.y);
+      const m0={x:(prev.x+other.x)/2,y:(prev.y+other.y)/2}, m1={x:(cur.x+other.x)/2,y:(cur.y+other.y)/2};
+      zoomAt(z*d1/d0,m0.x-r.left,m0.y-r.top); tx+=m1.x-m0.x; ty+=m1.y-m0.y;
+    }
+    pts.set(e.pointerId,cur); redraw();
+  });
+  const up=e=>{ pts.delete(e.pointerId); if(!pts.size) stage.style.cursor="grab"; };
+  stage.addEventListener("pointerup",up); stage.addEventListener("pointercancel",up);
+  stage.addEventListener("wheel",e=>{ e.preventDefault(); const r=stage.getBoundingClientRect(); zoomAt(z*(e.deltaY<0?1.1:1/1.1),e.clientX-r.left,e.clientY-r.top); redraw(); },{passive:false});
+  slider.addEventListener("input",()=>{ zoomAt(+slider.value,W/2,H/2); redraw(); });
+  redraw();
+  return new Promise(resolve=>{
+    let done=false;
+    const finish=v=>{ if(done) return; done=true; if(cropDlg.open) cropDlg.close(); cropDlg.innerHTML=""; resolve(v); };
+    cropDlg.onclose=()=>finish("cancel");
+    $("cropCancel").onclick=()=>finish("cancel");
+    $("cropOrig").onclick=()=>finish("original");
+    $("cropOk").onclick=()=>{
+      const out=document.createElement("canvas"); out.width=OW; out.height=OH;
+      draw(out.getContext("2d"),OW,OH);
+      out.toBlob(b=>{
+        if(!b){ finish("original"); return; }
+        finish(new File([b],(file.name.replace(/\.[^.]+$/,"")||"foto")+".jpg",{type:"image/jpeg"}));
+      },"image/jpeg",0.9);
+    };
+    if(!cropDlg.open) cropDlg.showModal();
+  });
+}
+document.addEventListener("change",async e=>{
+  const el=e.target; if(!(el instanceof HTMLInputElement)||el.type!=="file") return;
+  if(el.dataset.cropped){ delete el.dataset.cropped; return; }
+  const f=el.files&&el.files[0];
+  if(!f||!f.type.startsWith("image/")||f.type==="image/gif") return;
+  const aspect=cropAspectFor(el); if(!aspect) return;
+  e.stopImmediatePropagation();
+  const r=await openCropper(f,aspect);
+  if(r==="cancel"){ el.value=""; return; }
+  if(r instanceof File){ const dt=new DataTransfer(); dt.items.add(r); el.files=dt.files; }
+  el.dataset.cropped="1"; el.dispatchEvent(new Event("change",{bubbles:true}));
+},true);
 
 /* ---------- aksi (delegasi klik) ---------- */
 document.addEventListener("click",async e=>{
