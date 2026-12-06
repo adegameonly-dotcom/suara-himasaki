@@ -1244,7 +1244,7 @@ document.addEventListener("click",async e=>{
 
 
 /* ---------- pengaturan tampilan ---------- */
-const DISP_DEFAULT=[["intro","Pengenalan",0],["services","Akses layanan",0],["stats","Statistik",0],["answers","Jawaban aspirasi",9],["announcements","Pengumuman",4],["gallery","Galeri",8],["officers","Pengurus",0],["about","Tentang",0]];
+const DISP_DEFAULT=[["intro","Pengenalan",0],["services","Akses layanan",0],["stats","Statistik",0],["answers","Jawaban aspirasi",9],["announcements","Pengumuman",4],["articles","Artikel",6],["gallery","Galeri",8],["officers","Pengurus",0],["members","Anggota",0],["about","Tentang",0]];
 const clone = o => JSON.parse(JSON.stringify(o));
 const defaultDisplay = () => ({pageColor:"",sections:DISP_DEFAULT.map(([id,label,limit])=>({id,label,visible:true,title:"",description:"",limit,bgColor:""}))});
 function renderDisplay(){
@@ -1265,9 +1265,9 @@ function drawDisplay(){
         </div></div>
       <div class="grid">
         <div class="field"><label>Judul section <span class="opt">(kosong = bawaan)</span></label><input type="text" data-f="title" maxlength="120" value="${esc(c.title)}"></div>
-        ${DISP_DEFAULT.find(x=>x[0]===c.id)[2]>0?`<div class="field"><label>Jumlah item awal</label><input type="number" data-f="limit" min="1" max="24" value="${c.limit}"></div>`:`<div class="field"><label>Warna dasar section</label><div class="color-row"><input type="color" data-f="bgColor" value="${c.bgColor||"#ffffff"}"><button class="btn secondary sm" type="button" data-act="disp-clearbg" data-id="${c.id}">Bawaan</button><span class="muted small">${c.bgColor?esc(c.bgColor):"bawaan"}</span></div></div>`}
+        ${(DISP_DEFAULT.find(x=>x[0]===c.id)||[0,0,c.limit||0])[2]>0?`<div class="field"><label>Jumlah item awal</label><input type="number" data-f="limit" min="1" max="24" value="${c.limit}"></div>`:`<div class="field"><label>Warna dasar section</label><div class="color-row"><input type="color" data-f="bgColor" value="${c.bgColor||"#ffffff"}"><button class="btn secondary sm" type="button" data-act="disp-clearbg" data-id="${c.id}">Bawaan</button><span class="muted small">${c.bgColor?esc(c.bgColor):"bawaan"}</span></div></div>`}
         <div class="field full"><label>Deskripsi section <span class="opt">(opsional)</span></label><textarea data-f="description" maxlength="400" style="min-height:64px">${esc(c.description)}</textarea></div>
-        ${DISP_DEFAULT.find(x=>x[0]===c.id)[2]>0?`<div class="field full"><label>Warna dasar section</label><div class="color-row"><input type="color" data-f="bgColor" value="${c.bgColor||"#ffffff"}"><button class="btn secondary sm" type="button" data-act="disp-clearbg" data-id="${c.id}">Bawaan</button><span class="muted small">${c.bgColor?esc(c.bgColor):"bawaan"}</span></div></div>`:""}
+        ${(DISP_DEFAULT.find(x=>x[0]===c.id)||[0,0,c.limit||0])[2]>0?`<div class="field full"><label>Warna dasar section</label><div class="color-row"><input type="color" data-f="bgColor" value="${c.bgColor||"#ffffff"}"><button class="btn secondary sm" type="button" data-act="disp-clearbg" data-id="${c.id}">Bawaan</button><span class="muted small">${c.bgColor?esc(c.bgColor):"bawaan"}</span></div></div>`:""}
       </div></div>`).join("");
   $("dispPageColor").value=d.pageColor||"#ffffff"; $("dispPageLabel").textContent=d.pageColor||"bawaan";
   drawDispPreview();
