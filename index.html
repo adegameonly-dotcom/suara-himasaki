@@ -872,8 +872,8 @@ const PAGE = {news:4, gallery:8, articles:6, members:24};
 
 const $ = id => document.getElementById(id);
 const HERO_FLOW = document.getElementById("heroVisual").innerHTML;
-const SHOW_HERO_IMG = true;  // "Gambar utama hero" dari admin tampil di sisi kanan hero
-const SHOW_ALL = true;       // true: semua informasi langsung terlihat di Beranda; false: satu bagian per halaman
+const SHOW_HERO_IMG = false; // true: "Gambar utama hero" dari admin tampil di sisi kanan hero
+const SHOW_ALL = false;      // true: semua informasi langsung terlihat di Beranda; false: satu bagian per halaman
 const state = {news:[], newsShown:PAGE.news, gallery:[], galFilter:"Semua", galShown:PAGE.gallery,
                lightbox:[], lightIdx:0, answers:[], officers:[], periods:[], period:""};
 
