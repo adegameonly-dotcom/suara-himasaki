@@ -461,6 +461,31 @@ footer{background:linear-gradient(180deg,#0B2A5B,#091F45);padding:44px 0 24px}
 
 /* ---- ruang di bawah footer berwarna navy ---- */
 html{background:#0a2250}
+
+/* ---- ukuran foto anggota ---- */
+#anggota{--mem-min:190px}
+#anggota[data-size="s"]{--mem-min:130px}
+#anggota[data-size="m"]{--mem-min:190px}
+#anggota[data-size="l"]{--mem-min:290px}
+.mem-grid{grid-template-columns:repeat(auto-fill,minmax(min(var(--mem-min),100%),1fr))}
+#anggota[data-size="s"] .mem-card figcaption{padding:8px 8px 10px}
+#anggota[data-size="s"] .mem-card b{font-size:13px}
+#anggota[data-size="s"] .mem-card small{font-size:11.5px}
+#anggota[data-size="s"] .mem-title{font-size:10.5px;padding:3px 8px}
+#anggota[data-size="l"] .mem-card b{font-size:18px}
+#anggota[data-size="l"] .mem-card small{font-size:15px}
+#anggota[data-size="l"] .mem-title{font-size:14px;padding:6px 16px}
+#anggota[data-size="l"] .mem-ini{font-size:72px}
+.size-pick{display:flex;align-items:center;gap:6px;margin-left:auto}
+.size-pick span{font-size:13px;color:var(--muted);margin-right:4px}
+.size-pick button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.size-pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(max-width:620px){
+  #anggota[data-size="s"]{--mem-min:92px}
+  #anggota[data-size="m"]{--mem-min:150px}
+  #anggota[data-size="l"]{--mem-min:340px}
+  .size-pick{margin-left:0;flex-wrap:wrap}
+}
 </style>
 </head>
 
@@ -721,7 +746,8 @@ html{background:#0a2250}
 <section id="anggota" data-key="members">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Anggota</p><h2>Keluarga besar HIMASAKI</h2></div></div>
-    <div class="mem-bar"><input type="search" id="memQ" placeholder="Cari nama anggota" aria-label="Cari nama anggota"><div class="filters" id="memTabs" role="group" aria-label="Filter angkatan"></div></div>
+    <div class="mem-bar"><input type="search" id="memQ" placeholder="Cari nama anggota" aria-label="Cari nama anggota"><div class="filters" id="memTabs" role="group" aria-label="Filter angkatan"></div>
+      <div class="size-pick" id="memSize" role="group" aria-label="Ukuran foto"><span>Ukuran foto</span><button type="button" data-sz="s" aria-pressed="false" aria-label="Foto kecil">Kecil</button><button type="button" data-sz="m" aria-pressed="true" aria-label="Foto sedang">Sedang</button><button type="button" data-sz="l" aria-pressed="false" aria-label="Foto besar">Besar</button></div></div>
     <div id="memList"><div class="empty">Memuat anggota…</div></div>
     <div class="center" id="memMoreWrap" hidden><button class="btn secondary" id="memMore" type="button">Tampilkan lebih banyak</button></div>
   </div>
@@ -1360,6 +1386,15 @@ function renderMembers(){
     <div class="mem-grid">${items.map(memberCard).join("")}</div>`).join("");
   $("memMoreWrap").hidden = X.memShown>=list.length;
 }
+function setMemSize(sz,save){
+  if(!["s","m","l"].includes(sz)) sz="m";
+  $("anggota").dataset.size=sz;
+  document.querySelectorAll("#memSize [data-sz]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sz===sz));
+  if(save){ try{ localStorage.setItem("memSize",sz); }catch(_){} }
+}
+$("memSize").addEventListener("click",e=>{ const b=e.target.closest("[data-sz]"); if(b) setMemSize(b.dataset.sz,true); });
+let _sz="m"; try{ _sz=localStorage.getItem("memSize")||"m"; }catch(_){}
+setMemSize(_sz,false);
 $("memQ").addEventListener("input",e=>{ X.memQ=e.target.value; X.memShown=PAGE.members; renderMembers(); });
 $("memTabs").addEventListener("click",e=>{ const b=e.target.closest("[data-co]"); if(!b) return; X.memCohort=b.dataset.co; X.memShown=PAGE.members; renderMembers(); });
 $("memMore").addEventListener("click",()=>{ X.memShown+=PAGE.members; renderMembers(); });
