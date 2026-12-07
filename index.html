@@ -486,6 +486,11 @@ html{background:#0a2250}
   #anggota[data-size="l"]{--mem-min:340px}
   .size-pick{margin-left:0;flex-wrap:wrap}
 }
+
+/* ---- hero: tanpa gambar, kotak transparan ---- */
+.hero-visual{background:transparent!important;border:0!important;box-shadow:none!important;aspect-ratio:auto!important;overflow:visible!important}
+.hero .flow{padding:20px 8px}
+.hero::after{height:56%;bottom:-34%}
 </style>
 </head>
 
@@ -847,6 +852,7 @@ const PAGE = {news:4, gallery:8, articles:6, members:24};
 
 const $ = id => document.getElementById(id);
 const HERO_FLOW = document.getElementById("heroVisual").innerHTML;
+const SHOW_HERO_IMG = false; // gambar hero dimatikan; kotak hero berisi langkah proses saja
 const state = {news:[], newsShown:PAGE.news, gallery:[], galFilter:"Semua", galShown:PAGE.gallery,
                lightbox:[], lightIdx:0, answers:[], officers:[], periods:[], period:""};
 
@@ -1008,11 +1014,11 @@ function applyImages(img){
   if(!img) return;
   // gambar utama hero: prioritas di atas foto galeri
   HERO_IMG = img.heroImage && img.heroImage.url ? img.heroImage : null;
-  if(HERO_IMG){
+  if(HERO_IMG && SHOW_HERO_IMG){
     const c=HERO_IMG, hv=$("heroVisual"); hv.style.aspectRatio = RATIO(c.ratio)||"";
     hv.innerHTML=`<img src="${esc(safeUrl(c.thumbUrl)||safeUrl(c.url))}" ${safeUrl(c.url)&&c.thumbUrl!==c.url?`data-alt="${esc(c.url)}"`:""} alt="" style="width:100%;height:100%;${esc(imgStyle(c).replace(/aspect-ratio:[^;]+;/,""))}" referrerpolicy="no-referrer">`;
   }
-  paintBg($("top"),img.heroBackground,false);
+  if(SHOW_HERO_IMG) paintBg($("top"),img.heroBackground,false);
   paintBg($("pengantar"),img.introBackground,false);
   paintBg($("pengumuman"),img.announcementBackground,false);
   paintBg($("galeri"),img.galleryBackground,false);
@@ -1073,7 +1079,7 @@ function applyDisplay(cfg){
 }
 
 function applyHeroVisual(gallery){
-  if(HERO_IMG) return;
+  if(!SHOW_HERO_IMG || HERO_IMG) return;
   const first = (gallery||[]).find(g=>g.mediaType==="image" && safeUrl(g.thumbUrl||g.url));
   if(!first) return;
   $("heroVisual").innerHTML = imgTag(first.thumbUrl, first.url, first.title) +
