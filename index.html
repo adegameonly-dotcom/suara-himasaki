@@ -493,10 +493,24 @@ html{background:#0a2250}
 .hero::after{height:56%;bottom:-34%}
 
 /* ---- hero: sisi kanan dikosongkan ---- */
-#heroVisual{display:none!important}
+#heroVisual{position:absolute;right:0;top:0;bottom:0;width:64%;margin:0;z-index:0;border-radius:0!important}
+#heroVisual:not(.has-photo){display:none!important}
+#heroVisual img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%),linear-gradient(to bottom,#000 72%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 42%),linear-gradient(to bottom,#000 72%,transparent 100%);mask-composite:intersect}
+@media(max-width:900px){#heroVisual{width:100%;opacity:.28}}
+section{scroll-margin-top:84px}
 
 /* ---- hero: kotak teks transparan ---- */
 .hero.has-bg .wrap>div:first-child{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important}
+
+/* ---- urutan: kartu menu tepat di bawah hero ---- */
+#layanan{order:1!important}
+#pengantar{order:2!important}
+
+main > section{order:10}
+#top{order:0}
+#aspirasi{order:3}
 </style>
 </head>
 
@@ -858,7 +872,8 @@ const PAGE = {news:4, gallery:8, articles:6, members:24};
 
 const $ = id => document.getElementById(id);
 const HERO_FLOW = document.getElementById("heroVisual").innerHTML;
-const SHOW_HERO_IMG = false; // gambar hero dimatikan; kotak hero berisi langkah proses saja
+const SHOW_HERO_IMG = true;  // "Gambar utama hero" dari admin tampil di sisi kanan hero
+const SHOW_ALL = true;       // true: semua informasi langsung terlihat di Beranda; false: satu bagian per halaman
 const state = {news:[], newsShown:PAGE.news, gallery:[], galFilter:"Semua", galShown:PAGE.gallery,
                lightbox:[], lightIdx:0, answers:[], officers:[], periods:[], period:""};
 
@@ -1021,7 +1036,7 @@ function applyImages(img){
   // gambar utama hero: prioritas di atas foto galeri
   HERO_IMG = img.heroImage && img.heroImage.url ? img.heroImage : null;
   if(HERO_IMG && SHOW_HERO_IMG){
-    const c=HERO_IMG, hv=$("heroVisual"); hv.style.aspectRatio = RATIO(c.ratio)||"";
+    const c=HERO_IMG, hv=$("heroVisual"); hv.classList.add("has-photo"); hv.style.aspectRatio = RATIO(c.ratio)||"";
     hv.innerHTML=`<img src="${esc(safeUrl(c.thumbUrl)||safeUrl(c.url))}" ${safeUrl(c.url)&&c.thumbUrl!==c.url?`data-alt="${esc(c.url)}"`:""} alt="" style="width:100%;height:100%;${esc(imgStyle(c).replace(/aspect-ratio:[^;]+;/,""))}" referrerpolicy="no-referrer">`;
   }
   paintBg($("top"),img.heroBackground,false); // latar hero tetap tampil
@@ -1085,7 +1100,7 @@ function applyDisplay(cfg){
 }
 
 function applyHeroVisual(gallery){
-  if(!SHOW_HERO_IMG || HERO_IMG) return;
+  return; // foto galeri tidak dipakai otomatis di hero
   const first = (gallery||[]).find(g=>g.mediaType==="image" && safeUrl(g.thumbUrl||g.url));
   if(!first) return;
   $("heroVisual").innerHTML = imgTag(first.thumbUrl, first.url, first.title) +
@@ -1443,19 +1458,25 @@ exs.addEventListener("scroll",syncEx,{passive:true}); addEventListener("resize",
 /* ---------- tampilan per halaman (beranda ringkas) ---------- */
 const VIEWS={home:["top","layanan","ringkasan"],aspirasi:["aspirasi"],apresiasi:["aspirasi"],jawaban:["jawaban"],
   pengumuman:["pengumuman"],artikel:["artikel"],galeri:["galeri"],anggota:["anggota"],pengurus:["pengurus"],tentang:["pengantar","statistik","tentang"],pengembang:["pengembang"]};
+$("top").appendChild($("heroVisual"));
+const SEC_OF={apresiasi:"aspirasi"};
 const ALL_VIEW_IDS=[...new Set(Object.values(VIEWS).flat())];
 function route(noScroll){
   const parts=(location.hash||"#top").slice(1).split("/"); let k=parts[0]; const iid=decodeURIComponent(parts[1]||""); if(!VIEWS[k]) k="home";
-  ALL_VIEW_IDS.forEach(id=>{ const el=$(id); if(el) el.classList.toggle("vh",!VIEWS[k].includes(id)); });
-  $("backbar").hidden = k==="home";
+  ALL_VIEW_IDS.forEach(id=>{ const el=$(id); if(el) el.classList.toggle("vh", SHOW_ALL ? id==="ringkasan" : !VIEWS[k].includes(id)); });
+  $("backbar").hidden = SHOW_ALL || k==="home";
   if(k==="apresiasi"){ const sel=$("category"); if(!sel.value && [...sel.options].some(o=>o.value==="Apresiasi")) sel.value="Apresiasi"; }
   const cur = k==="home" ? "top" : k==="apresiasi" ? "aspirasi" : k;
   navLinks.forEach(a=>{ const on=a.dataset.sec===cur; a.classList.toggle("active",on); on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"); });
   if(k==="artikel") showArticle(iid); else document.title=BASE_TITLE;
   if(iid && k!=="artikel") openItem(k,iid);
-  if(!noScroll) scrollTo({top:0,behavior:"instant"});
+  if(!noScroll){
+    if(SHOW_ALL && k!=="home"){ const t=$(SEC_OF[k]||k); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); }
+    else scrollTo({top:0,behavior:"instant"});
+  }
 }
 addEventListener("hashchange",()=>route());
+if(SHOW_ALL) ["top","aspirasi","jawaban","pengumuman","artikel","galeri","anggota","pengurus","tentang","pengembang"].forEach(id=>{ const el=$(id); if(el) spy.observe(el); });
 $("exMore").addEventListener("click",()=>{
   const ex=document.querySelector(".explore"), open=ex.classList.toggle("open");
   $("exMore").setAttribute("aria-expanded",open);
